@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import { useEffect } from 'react';
+import PublicOnlyRoute from './components/PublicOnlyRoute';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import './styles/App.css';
@@ -37,18 +38,24 @@ function App() {
     });
   }, []);
 
-  return (
+   return (
     <>
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/login/:typeParam" element={<LoginPage />} />
-      <Route path="/Register" element={<RegisterPage />} />
-      <Route path="/Register/:typeParam" element={<RegisterPage />} />
-      <Route path="/Unauthorized" element={<Unauthorized />} />
-      <Route path="/ForgotPassword" element={<ForgotPassword />} />
 
-      <Route path="/redefinir-senha" element={<ResetPassword />} />
+      <Route element={<PublicOnlyRoute />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/login/:typeParam" element={<LoginPage />} />
+        <Route path="/Register" element={<RegisterPage />} />
+        <Route path="/Register/:typeParam" element={<RegisterPage />} />
+
+        <Route path="/Unauthorized" element={<Unauthorized />} />
+        <Route path="/ForgotPassword" element={<ForgotPassword />} />
+        <Route path="/redefinir-senha" element={<ResetPassword />} />
+      </Route>
+
+
+
       <Route element={<PrivateRoute />}>
         <Route path="/DashboardInit" element={<DashboardInit />} />
       </Route>

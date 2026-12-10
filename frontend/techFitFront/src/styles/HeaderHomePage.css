@@ -191,6 +191,26 @@
   box-sizing: border-box;
 }
 
+.sidebar__logout {
+  width: 100%;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sidebar__logout:hover {
+  background-color: #fdf1e6;
+  color: #f5821f;
+  transform: none;
+}
+
+.sidebar__logout:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 /* Tablet pequeno */
 @media (min-width: 768px) {
   .dashboard-layout__content {

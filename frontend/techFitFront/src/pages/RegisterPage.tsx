@@ -194,7 +194,7 @@ function RegisterPage() {
 
                 <DivisorForm/>
                 <div className='text-center mb-3'>
-                  <span>Já tem conta? <a href={"/login/" + typeParam} >Entre aqui</a></span>
+                  <span>Já tem conta? <a href="/login" >Entre aqui</a></span>
                 </div>
 
               </div>

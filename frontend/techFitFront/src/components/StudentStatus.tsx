@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { FaCheck, FaExclamation, FaHourglassHalf } from "react-icons/fa";
+import { FaCheck, FaExclamation } from "react-icons/fa";
 import type { StatusAlunos } from "../data/dashboardMock";
 import "../styles/Dashboard.css";
 

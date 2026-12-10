@@ -1,8 +1,12 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { NavLink, useNavigate } from "react-router-dom";
+import { FaSignOutAlt } from "react-icons/fa";
+import { apiPost, clearToken } from "../../services/api";
+import { GiWeightLiftingUp } from "react-icons/gi";
+import LogoCompleta from "../../assets/LogoCompleta.png";
 import '../../styles/App.css';
 import '../../styles/HeaderHomePage.css';
 
-import { NavLink } from "react-router-dom";
 import {
   FaThLarge,
   FaRegUser,
@@ -11,8 +15,7 @@ import {
   FaChartBar,
   FaCog,
 } from "react-icons/fa";
-import { GiWeightLiftingUp } from "react-icons/gi";
-import LogoCompleta from "../../assets/LogoCompleta.png";
+
 
 interface MenuItem {
   label: string;
@@ -35,6 +38,21 @@ interface SidebarProps {
 }
 
 function HeaderForms({ open = false, onClose }: SidebarProps) {
+  const navigate = useNavigate();
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    try {
+      await apiPost('/logout', {});
+    } catch {
+      // se o token já expirou, segue o logout local mesmo assim
+    } finally {
+      clearToken();
+      navigate('/login', { replace: true });
+    }
+  }
+
   // fecha o menu com a tecla Esc
   useEffect(() => {
     if (!open) return;
@@ -72,6 +90,18 @@ function HeaderForms({ open = false, onClose }: SidebarProps) {
                 </NavLink>
               </li>
             ))}
+
+            <li>
+              <button
+                type="button"
+                className="sidebar__item sidebar__logout"
+                onClick={handleLogout}
+                disabled={loggingOut}
+              >
+                <span className="sidebar__icon"><FaSignOutAlt /></span>
+                <span className="sidebar__label">{loggingOut ? 'Saindo...' : 'Sair'}</span>
+              </button>
+            </li>
           </ul>
         </nav>
 
