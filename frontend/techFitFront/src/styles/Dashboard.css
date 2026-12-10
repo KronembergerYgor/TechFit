@@ -1,0 +1,198 @@
+/* Estilos do dashboard (gráfico, compromissos e status). Cor principal: #f5821f */
+
+.dash-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  color: #1f1f1f;
+}
+
+.dash-orange {
+  color: #f5821f;
+  text-decoration: none;
+}
+
+/* ---------- Gráfico de mensalidades (mobile-first) ---------- */
+.revenue-chart {
+  display: flex;
+  flex: 1; /* ocupa a altura que sobrar no card */
+  min-height: 240px;
+}
+
+.revenue-chart__y {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 8px;
+  padding-bottom: 28px;
+  font-size: 11px;
+  color: #6b6b6b;
+  white-space: nowrap;
+}
+
+.revenue-chart__plot {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding-bottom: 28px;
+  border-left: 1px solid #eee;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent calc(25% - 1px),
+    #eee calc(25% - 1px),
+    #eee 25%
+  );
+}
+
+.revenue-chart__col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 13%;
+  height: 100%;
+}
+
+.revenue-chart__bar {
+  width: 100%;
+  background: #e07b00;
+  border-radius: 4px 4px 0 0;
+  transition: filter 0.2s ease;
+}
+
+.revenue-chart__bar:hover {
+  filter: brightness(1.1);
+}
+
+.revenue-chart__value {
+  margin-bottom: 4px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.revenue-chart__label {
+  position: absolute;
+  bottom: -26px;
+  font-size: 11px;
+  color: #6b6b6b;
+  white-space: nowrap;
+}
+
+.revenue-chart__legend-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: #e07b00;
+}
+
+@media (min-width: 576px) {
+  .revenue-chart {
+    min-height: 260px;
+  }
+  .revenue-chart__y {
+    padding-right: 12px;
+    font-size: 13px;
+  }
+  .revenue-chart__col {
+    width: 12%;
+  }
+  .revenue-chart__value {
+    font-size: 12px;
+  }
+  .revenue-chart__label {
+    font-size: 13px;
+  }
+}
+
+/* ---------- Próximos compromissos ---------- */
+.appt {
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+}
+
+.appt__clock {
+  flex-shrink: 0;
+  font-size: 26px;
+  color: #f5821f;
+}
+
+.appt__time {
+  display: flex;
+  flex-direction: column;
+  min-width: 88px;
+  padding-right: 12px;
+  border-right: 1px solid #eee;
+}
+
+.appt__more {
+  padding: 4px 6px;
+  background: transparent;
+  color: #6b6b6b;
+}
+
+.appt__more:hover {
+  background: transparent;
+  color: #f5821f;
+  transform: none;
+}
+
+@media (min-width: 576px) {
+  .appt__time {
+    min-width: 120px;
+  }
+}
+
+/* ---------- Status dos alunos ---------- */
+.status-box {
+  padding: 20px;
+  border-radius: 10px;
+  height: 100%;
+}
+
+.status-box__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 24px;
+}
+
+.status-box__value {
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.status-box--ok {
+  background: #eef6ee;
+  border: 1px solid #d8ead8;
+}
+.status-box--ok .status-box__icon {
+  background: #2e7d32;
+}
+
+.status-box--late {
+  background: #fdf0ee;
+  border: 1px solid #f6dcd6;
+}
+.status-box--late .status-box__icon {
+  background: #e8590c;
+}
+
+.status-box--trial {
+  background: #fff8ec;
+  border: 1px solid #f6e6c6;
+}
+.status-box--trial .status-box__icon {
+  background: #f4b012;
+}

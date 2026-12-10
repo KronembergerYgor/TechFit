@@ -1,4 +1,5 @@
-/* Sidebar TechFit — mobile-first (375, 768, 992, 1200, 1400) */
+/* Sidebar TechFit — fixa na tela (desktop) e menu deslizante (mobile/tablet) */
+
 .stat-icon {
   width: 56px;
   height: 56px;
@@ -7,16 +8,45 @@
   font-size: 22px;
 }
 
+/* ---------- Sidebar ---------- */
 .sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1040;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: 100%;
-  min-height: 100vh;
+  width: 260px;
+  max-width: 85vw;
+  height: 100vh;
+  height: 100dvh; /* acompanha a barra de endereço no celular */
   padding: 24px 16px;
   background: #ffffff;
   box-sizing: border-box;
   box-shadow: 2px 0px 6px #e1e1e1;
+  overflow-y: auto; /* se a tela for baixa, só o menu rola, a sidebar continua fixa */
+
+  /* mobile: escondida fora da tela */
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+}
+
+.sidebar--open {
+  transform: translateX(0);
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1039;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.sidebar__logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 .sidebar__nav {
@@ -103,30 +133,68 @@
 }
 
 .sidebar__promo-brand {
-  position: absolute;
-  left: 16px;
-  bottom: 12px;
+  display: block;
+  margin-top: 24px;
+  padding-left: 16px;
   font-weight: 700;
   color: #f5821f;
   font-size: 15px;
 }
 
-.dashboard-layout {
+/* ---------- Barra superior (só aparece no mobile/tablet) ---------- */
+.mobile-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
   display: flex;
-  align-items: stretch;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* o CSS global de "button" (App.css) deixa tudo laranja, então sobrescrevemos aqui */
+.mobile-topbar__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #f5821f;
+  font-size: 22px;
+}
+
+.mobile-topbar__btn:hover {
+  background: #fdf1e6;
+  transform: none;
+}
+
+.mobile-topbar__logo {
+  height: 36px;
+  width: auto;
+}
+
+/* ---------- Layout ---------- */
+.dashboard-layout {
   min-height: 100vh;
 }
 
 .dashboard-layout__content {
-  flex: 1;
-  padding: 24px;
+  min-height: 100vh;
+  padding: 72px 16px 24px; /* 56px da barra superior + respiro */
   box-sizing: border-box;
 }
 
 /* Tablet pequeno */
 @media (min-width: 768px) {
-  .sidebar {
-    padding: 28px 18px;
+  .dashboard-layout__content {
+    padding: 72px 24px 24px;
   }
   .stat-icon {
     width: 60px;
@@ -135,11 +203,21 @@
   }
 }
 
-/* Desktop */
+/* Desktop: sidebar sempre visível e fixa, conteúdo ao lado */
 @media (min-width: 992px) {
   .sidebar {
-    width: 260px;
+    transform: none;
     padding: 32px 20px;
+  }
+
+  .sidebar-backdrop,
+  .mobile-topbar {
+    display: none;
+  }
+
+  .dashboard-layout__content {
+    margin-left: 260px;
+    padding: 24px;
   }
 }
 
@@ -154,5 +232,9 @@
 @media (min-width: 1400px) {
   .sidebar {
     width: 280px;
+  }
+
+  .dashboard-layout__content {
+    margin-left: 280px;
   }
 }

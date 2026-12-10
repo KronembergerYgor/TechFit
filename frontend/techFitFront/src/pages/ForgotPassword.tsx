@@ -94,6 +94,8 @@ function ForgotPassword() {
       setTimeout(() => navigate('/'), 2500);
     } catch (err) {
       const apiError = err as ApiErrorResponse;
+      console.log(apiError)
+
       setFormErrors(apiError.errors || {});
       setShowError(true);
     } finally {

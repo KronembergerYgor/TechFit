@@ -9,16 +9,16 @@ interface StatCardProps {
   deltaPositive?: boolean;
 }
 
+// O tamanho do card (colunas) agora é definido por quem usa, com col-12 col-md-6 etc.
 export default function CardStatus({
   icon = <FaUserFriends />,
   title,
   value,
   deltaText,
   deltaPositive = true,
-  
 }: StatCardProps) {
   return (
-    <div className="col card border-0 shadow-sm rounded-4 h-100 m-3">
+    <div className="card border-0 shadow-sm rounded-4 h-100">
       <div className="card-body d-flex align-items-center gap-3 p-3 p-md-4">
         <div className="stat-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
           {icon}
