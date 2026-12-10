@@ -28,25 +28,24 @@ function ContentLogin() {
       .finally(() => setLoading(false));
   }, []);
 
-  const { typeParam } = useParams()
-  // console.log(Number(typeParam));
+const { typeParam } = useParams()
+const roleSelecionado = typeParam
+  ? roles.find((role) => role.id === Number(typeParam))
+  : undefined;
 
-  const roleAluno     = roles.find(role => role.id === Number(typeParam));
+if (loading) {
+  return <p>Carregando...</p>;
+}
 
-  // Trata os três estados possíveis: carregando, erro, e "não achou"
-  if (loading) {
-    return <p>Carregando...</p>;
-  }
+if (error) {
+  return <p>Erro ao carregar: {error}</p>;
+}
 
-  if (error) {
-    return <p>Erro ao carregar: {error}</p>;
-  }
+if (typeParam && !roleSelecionado) {
+  return <p>Role não encontrada.</p>;
+}
 
-  if (!roleAluno) {
-    return <p>Role não encontrada.</p>;
-  }
-
-  const textRoleAluno = roleAluno.name.toUpperCase(); 
+const textRole = roleSelecionado?.name.toUpperCase() ?? '';
 
   return <>
     <div className="container-login-geral">
@@ -54,7 +53,7 @@ function ContentLogin() {
       <div className="contentFormLogin" >
 
           <HeaderForms classNameTextHeader='header-container header-container-login' imgLogo={LogoCompleta} classNameTextImg="logoMenuLogin" typePageMenu="login" />
-          <TitlePageForm titleForm="LOGIN" typeParam={textRoleAluno} subtitleForm="Realize login a sua conta para continuar"/>
+          <TitlePageForm titleForm="LOGIN" typeParam={textRole} subtitleForm="Realize login a sua conta para continuar"/>
           <FormLogin />
           <DivisorForm classNameText="containerDivisor" />
           <RegisterLink />

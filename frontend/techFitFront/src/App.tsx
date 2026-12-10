@@ -41,7 +41,9 @@ function App() {
     <>
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/login" element={<LoginPage />} />
       <Route path="/login/:typeParam" element={<LoginPage />} />
+      <Route path="/Register" element={<RegisterPage />} />
       <Route path="/Register/:typeParam" element={<RegisterPage />} />
       <Route path="/Unauthorized" element={<Unauthorized />} />
       <Route path="/ForgotPassword" element={<ForgotPassword />} />

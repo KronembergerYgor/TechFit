@@ -44,6 +44,8 @@ function RegisterPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const [selectedRoleId, setSelectedRoleId] = useState<number | null>(null);
+
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
@@ -76,7 +78,7 @@ function RegisterPage() {
     const removeTimer = setTimeout(() => {
       setSuccess(false);
       setFadeOut(false);
-      navigate(`/login/${typeParam}`);
+      navigate(typeParam ? `/login/${typeParam}` : '/login');
     }, 5000);
 
     return () => {
@@ -86,7 +88,9 @@ function RegisterPage() {
   }, [success, navigate, typeParam]);
 
 
-  const roleAluno = roles.find(role => role.id === Number(typeParam));
+  const roleAluno = typeParam
+  ? roles.find(role => role.id === Number(typeParam))
+  : (roles.find(role => role.id === selectedRoleId) ?? roles[0]);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
@@ -153,6 +157,24 @@ function RegisterPage() {
 
               <div className="inputsDivRegister" >
                 <form onSubmit={handleSubmit}>
+
+                  {!typeParam && (
+                    <div className="mb-3">
+                      <label htmlFor="role" className="form-label">Eu sou</label>
+                      <select
+                        id="role"
+                        className="form-select"
+                        value={roleAluno.id}
+                        onChange={(e) => setSelectedRoleId(Number(e.target.value))}
+                      >
+                        {roles.map((r) => (
+                          <option key={r.id} value={r.id}>{r.name}</option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+
+
                   {formErrors.name && <span className="text-danger m-2"> - {formErrors.name[0]}</span>}
                   <InputForm name="name" valueInput={formData.name} onChange={handleChange} requiredValue={true} labelTitle="Nome Completo *" typeInput="text" placeholderInput="Digite seu nome completo" idInput="nameRegister"/>
 

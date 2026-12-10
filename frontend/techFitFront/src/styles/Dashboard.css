@@ -189,10 +189,3 @@
   background: #e8590c;
 }
 
-.status-box--trial {
-  background: #fff8ec;
-  border: 1px solid #f6e6c6;
-}
-.status-box--trial .status-box__icon {
-  background: #f4b012;
-}

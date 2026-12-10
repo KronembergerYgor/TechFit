@@ -17,7 +17,6 @@ export interface Compromisso {
 export interface StatusAlunos {
   emDia: number;
   atrasado: number;
-  trial: number;
 }
 
 export const mensalidades: Mensalidade[] = [
@@ -35,4 +34,4 @@ export const compromissos: Compromisso[] = [
   { id: 3, hora: "18:00", tipo: "Personal Training", aluno: "Carlos Santos", detalhe: "Treino Funcional" },
 ];
 
-export const statusAlunos: StatusAlunos = { emDia: 35, atrasado: 5, trial: 2 };
+export const statusAlunos: StatusAlunos = { emDia: 35, atrasado: 5};

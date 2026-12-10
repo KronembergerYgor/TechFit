@@ -4,7 +4,7 @@ import type { StatusAlunos } from "../data/dashboardMock";
 import "../styles/Dashboard.css";
 
 interface StatusBoxProps {
-  variante: "ok" | "late" | "trial";
+  variante: "ok" | "late" ;
   icon: ReactNode;
   titulo: string;
   valor: number;
@@ -31,22 +31,19 @@ interface StudentStatusProps {
 }
 
 export default function StudentStatus({ status }: StudentStatusProps) {
-  const total = status.emDia + status.atrasado + status.trial;
+  const total = status.emDia + status.atrasado;
 
   return (
     <div className="card border-0 shadow-sm rounded-4">
       <div className="card-body p-3 p-md-4">
         <h2 className="dash-title mb-3">Status dos Alunos</h2>
 
-        <div className="row g-3">
-          <div className="col-12 col-md-4">
+        <div className="row g-2">
+          <div className="col-12 col-md-6">
             <StatusBox variante="ok" icon={<FaCheck />} titulo="Em dia" valor={status.emDia} total={total} />
           </div>
-          <div className="col-12 col-md-4">
+          <div className="col-12 col-md-6">
             <StatusBox variante="late" icon={<FaExclamation />} titulo="Atrasado" valor={status.atrasado} total={total} />
-          </div>
-          <div className="col-12 col-md-4">
-            <StatusBox variante="trial" icon={<FaHourglassHalf />} titulo="Trial" valor={status.trial} total={total} />
           </div>
         </div>
       </div>

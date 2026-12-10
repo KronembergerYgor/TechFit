@@ -24,9 +24,7 @@ const menuItems: MenuItem[] = [
   { label: "Dashboard", path: "/DashboardInit", icon: <FaThLarge /> },
   { label: "Meus Alunos", path: "/alunos", icon: <FaRegUser /> },
   { label: "Agenda", path: "/agenda", icon: <FaRegCalendarAlt /> },
-  { label: "Séries de Treino", path: "/series-treino", icon: <GiWeightLiftingUp /> },
   { label: "Controle de Pagamentos", path: "/pagamentos", icon: <FaDollarSign /> },
-  { label: "Relatórios", path: "/relatorios", icon: <FaChartBar /> },
   { label: "Configurações", path: "/configuracoes", icon: <FaCog /> },
 ];
 
