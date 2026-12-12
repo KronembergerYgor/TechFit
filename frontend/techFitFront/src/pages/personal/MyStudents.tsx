@@ -82,7 +82,7 @@ export default function MyStudents() {
             <thead>
               <tr>
                 <th>Nome</th>
-                <th>Plano</th>
+                <th>Vencimento</th>
                 <th>Status</th>
                 <th>Último Treino</th>
                 <th>Ações</th>
@@ -100,12 +100,7 @@ export default function MyStudents() {
                       </div>
                     </div>
                   </td>
-                  <td>
-                    <div className="d-flex flex-column">
-                      <span>{aluno.plano}</span>
-                      <span className="text-secondary small">Venc. {aluno.vencimento}</span>
-                    </div>
-                  </td>
+                  <td>{aluno.vencimento}</td>
                   <td><ActiveBadge active={aluno.status === "ativo"} /></td>
                   <td>
                     <div className="d-flex flex-column">
@@ -134,9 +129,8 @@ export default function MyStudents() {
               </div>
               <div className="row g-2 small mb-3">
                 <div className="col-6">
-                  <span className="d-block text-secondary">Plano</span>
-                  <span className="d-block">{aluno.plano}</span>
-                  <span className="d-block text-secondary">Venc. {aluno.vencimento}</span>
+                  <span className="d-block text-secondary">Vencimento</span>
+                  <span className="d-block">{aluno.vencimento}</span>
                 </div>
                 <div className="col-6">
                   <span className="d-block text-secondary">Último treino</span>

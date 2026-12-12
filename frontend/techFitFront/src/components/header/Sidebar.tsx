@@ -16,6 +16,7 @@ import {
   FaCog,
   FaSearch,
   FaClipboardList,
+  FaRegComments,
 } from "react-icons/fa";
 
 
@@ -32,6 +33,7 @@ const menuPorPerfil: Record<Profile, MenuItem[]> = {
     { label: "Meus Alunos", path: "/alunos", icon: <FaRegUser /> },
     { label: "Controle de Pagamento", path: "/pagamentos", icon: <FaDollarSign /> },
     { label: "Agenda", path: "/agenda", icon: <FaRegCalendarAlt /> },
+    { label: "Mensagens", path: "/mensagens", icon: <FaRegComments /> },
     { label: "Configurações", path: "/configuracoes", icon: <FaCog /> },
   ],
   aluno: [
@@ -40,6 +42,7 @@ const menuPorPerfil: Record<Profile, MenuItem[]> = {
     { label: "Profissionais", path: "/aluno/profissionais", icon: <FaSearch /> },
     { label: "Minha Ficha", path: "/aluno/ficha", icon: <FaClipboardList /> },
     { label: "Agenda", path: "/aluno/agenda", icon: <FaRegCalendarAlt /> },
+    { label: "Mensagens", path: "/aluno/mensagens", icon: <FaRegComments /> },
     { label: "Configurações", path: "/aluno/configuracoes", icon: <FaCog /> },
   ],
 };
@@ -51,12 +54,14 @@ const menuPorPerfil: Record<Profile, MenuItem[]> = {
 interface SidebarProps {
   /** Perfil do usuário logado: define quais menus aparecem */
   profile: Profile | null;
+  /** mensagens não lidas (contador no item "Mensagens") */
+  unreadMessages?: number;
   /** Só vale no mobile/tablet: controla se o menu está aberto. No desktop ele é sempre fixo. */
   open?: boolean;
   onClose?: () => void;
 }
 
-function Sidebar({ profile, open = false, onClose }: SidebarProps) {
+function Sidebar({ profile, unreadMessages = 0, open = false, onClose }: SidebarProps) {
   const menuItems = profile ? menuPorPerfil[profile] : [];
   const { logout: handleLogout, loggingOut } = useLogout();
 
@@ -94,6 +99,11 @@ function Sidebar({ profile, open = false, onClose }: SidebarProps) {
                 >
                   <span className="sidebar__icon">{item.icon}</span>
                   <span className="sidebar__label">{item.label}</span>
+                  {item.path.endsWith("mensagens") && unreadMessages > 0 && (
+                    <span className="sidebar__badge" aria-label={`${unreadMessages} mensagens não lidas`}>
+                      {unreadMessages > 99 ? "99+" : unreadMessages}
+                    </span>
+                  )}
                 </NavLink>
               </li>
             ))}

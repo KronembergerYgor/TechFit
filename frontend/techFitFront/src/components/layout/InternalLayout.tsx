@@ -4,6 +4,8 @@ import Sidebar from "../header/Sidebar";
 import Topbar from "../header/Topbar";
 import type { AuthContext } from "../../hooks/useAuthUser";
 import { getProfile } from "../../utils/profile";
+import { useUnreadMessages } from "../../hooks/useUnreadMessages";
+import "../../styles/Chat.css";
 import "../../styles/HeaderHomePage.css";
 import "../../styles/BodyPageInit.css";
 import "../../styles/InternalPages.css";
@@ -17,11 +19,12 @@ export default function InternalLayout() {
   const contexto = useOutletContext<AuthContext>();
   const user = contexto.user;
   const [menuAberto, setMenuAberto] = useState(false);
+  const naoLidas = useUnreadMessages(user?.id);
 
   return (
     <div className="dashboard-layout">
       <Topbar user={user} onMenuClick={() => setMenuAberto(true)} />
-      <Sidebar profile={getProfile(user)} open={menuAberto} onClose={() => setMenuAberto(false)} />
+      <Sidebar profile={getProfile(user)} unreadMessages={naoLidas} open={menuAberto} onClose={() => setMenuAberto(false)} />
 
       <main className="dashboard-layout__content">
         <Outlet context={contexto} />

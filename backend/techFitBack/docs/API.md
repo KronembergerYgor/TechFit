@@ -23,6 +23,27 @@ Dias da semana: `0` = segunda … `6` = domingo. Horários: `"HH:MM"`. Datas: `"
 | POST / DELETE | `/profile/photo` | Enviar (multipart, campo `photo`, até 2 MB) / remover foto |
 | DELETE | `/profile` | Excluir a conta (`password` para confirmar) |
 
+## Chat (aluno ↔ personal, qualquer perfil)
+Só entre quem tem **vínculo ativo**. Histórico e envio por REST; mensagens novas chegam pelo WebSocket (Laravel Reverb).
+
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | `/chat/conversations` | Conversas (outro participante, última mensagem, `unread_count`) |
+| GET | `/chat/contacts` | Com quem dá para conversar (vínculos ativos) e `conversation_id` se já existir |
+| POST | `/chat/conversations` | Abre/reaproveita conversa: `participant_id` (403 sem vínculo ativo) |
+| GET | `/chat/conversations/{id}/messages?before_id=` | Últimas 30 mensagens em ordem cronológica + `has_more` |
+| POST | `/chat/conversations/{id}/messages` | Envia: `body` (até 2000 caracteres) |
+| POST | `/chat/conversations/{id}/read` | Marca como lidas as recebidas |
+| GET | `/chat/unread-count` | Total de não lidas |
+
+**WebSocket** — autorização dos canais privados em `POST /api/broadcasting/auth` (token Sanctum):
+| Canal | Quem entra | Eventos |
+|---|---|---|
+| `private-conversation.{id}` | os dois participantes, com vínculo ativo | `message.sent` (mensagem), `messages.read` (`reader_id`, `read_at`) |
+| `private-user.{id}` | o próprio usuário | `message.sent` (para atualizar a lista e o contador) |
+
+Se o servidor WebSocket estiver fora do ar, a mensagem é salva normalmente (só não chega em tempo real; o erro vai para o log).
+
 ## Aluno (`/student`)
 | Método | Rota | Descrição |
 |---|---|---|
@@ -71,6 +92,7 @@ Exercício: `{ name, sets, reps, load?, rest?, notes? }` (a lista enviada substi
 - Assinatura do personal: bloqueio manual pela administração (`users.status_active`), vencimento em `trainer_profiles.subscription_due_date`.
 
 ## Desenvolvimento
+- WebSocket do chat: `php artisan reverb:start` (porta 8080; chaves `REVERB_*` no `.env`). O front lê `VITE_REVERB_*` no `.env` dele.
 - Testes: `php artisan test` (banco MySQL separado `techfit_test`, ver `phpunit.xml`).
 - Dados de demonstração: `php artisan db:seed --class=StudentAreaDemoSeeder` (senha `password`).
 - Fotos de perfil: `php artisan storage:link`.

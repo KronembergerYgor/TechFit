@@ -27,3 +27,5 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+# variáveis de ambiente locais (o modelo versionado é o .env.example)
+.env

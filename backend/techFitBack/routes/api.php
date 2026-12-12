@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\RolesController;
 use App\Http\Controllers\Api\Student\BodyMeasurementController;
@@ -46,6 +47,17 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::put('/password', 'updatePassword');
         Route::post('/photo', 'updatePhoto');
         Route::delete('/photo', 'destroyPhoto');
+    });
+
+    // Chat aluno <-> personal (só com vínculo ativo; tempo real pelo WebSocket)
+    Route::prefix('chat')->controller(ChatController::class)->group(function () {
+        Route::get('/conversations', 'index');
+        Route::post('/conversations', 'store');
+        Route::get('/contacts', 'contacts');
+        Route::get('/unread-count', 'unreadCount');
+        Route::get('/conversations/{conversation}/messages', 'messages')->whereNumber('conversation');
+        Route::post('/conversations/{conversation}/messages', 'send')->whereNumber('conversation');
+        Route::post('/conversations/{conversation}/read', 'read')->whereNumber('conversation');
     });
 
     // Área do Aluno
