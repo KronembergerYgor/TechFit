@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Trainer;
 
 use App\Models\Lesson;
+use App\Models\LessonRecord;
 use App\Models\Payment;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -49,11 +50,19 @@ class DashboardController extends TrainerController
                 'starts_at' => $p['quando']->toIso8601String(),
                 'title' => $p['aula']->title,
                 'location_name' => $p['aula']->location_name,
+                'duration_minutes' => $p['aula']->duration_minutes,
                 'student' => ['id' => $p['aula']->student->id, 'name' => $p['aula']->student->name],
             ])
             ->values();
 
         $vencidos = (clone $ativos)->whereNotNull('next_due_date')->where('next_due_date', '<', $hoje)->count();
+
+        // aulas realizadas na semana passada (segunda a domingo), pelo histórico de presença
+        $semanaPassada = $agora->copy()->subWeek();
+        $realizadasSemanaPassada = LessonRecord::where('trainer_id', $personal->id)
+            ->where('status', LessonRecord::DONE)
+            ->whereBetween('date', [$semanaPassada->copy()->startOfWeek()->toDateString(), $semanaPassada->copy()->endOfWeek()->toDateString()])
+            ->count();
 
         return response()->json([
             'active_students' => $alunosAtivos->count(),
@@ -61,6 +70,7 @@ class DashboardController extends TrainerController
             'monthly_revenue' => $receitaMes,
             'revenue_change_percent' => $receitaAnterior > 0 ? round(($receitaMes - $receitaAnterior) / $receitaAnterior * 100, 1) : null,
             'lessons_this_week' => $aulas->count(), // aulas semanais = aulas por semana
+            'lessons_done_last_week' => $realizadasSemanaPassada,
             'revenue_chart' => $grafico,
             'upcoming_lessons' => $proximas,
             'payment_status' => [

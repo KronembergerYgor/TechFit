@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { FaCheck, FaExclamation } from "react-icons/fa";
-import type { StatusAlunos } from "../../data/dashboardMock";
+import type { StatusAlunos } from "../../types/trainer";
 import "../../styles/Dashboard.css";
 
 interface StatusBoxProps {
