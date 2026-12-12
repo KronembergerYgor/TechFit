@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -9,7 +10,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * Personal na busca de "Profissionais".
  * O WhatsApp só aparece se o personal permitiu (trainer_profiles.show_whatsapp).
  *
- * @mixin \App\Models\User
+ * @mixin User
  */
 class ProfessionalResource extends JsonResource
 {

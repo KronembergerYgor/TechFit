@@ -4,21 +4,20 @@ namespace App\Models;
 
 use App\Notifications\CustomResetPasswordNotification;
 use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Auth\Passwords\CanResetPassword as CanResetPasswordTrait;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-use Illuminate\Auth\Passwords\CanResetPassword as CanResetPasswordTrait;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, HasApiTokens, CanResetPasswordTrait;
+    use CanResetPasswordTrait, HasApiTokens, HasFactory, Notifiable;
 
     protected $fillable = [
         'name',
@@ -52,7 +51,7 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Roles::class);
     }
-    
+
     // ---------- Perfil ----------
 
     /** "aluno", "personal" ou null (ver Roles::profileFromName) */
@@ -77,10 +76,14 @@ class User extends Authenticatable
         return $query->whereIn('role_id', Roles::idsFor($profile));
     }
 
-    /** URL pública da foto de perfil (null se não tiver) */
+    /**
+     * URL pública da foto de perfil (null se não tiver).
+     * Usa o mesmo endereço pelo qual a API foi chamada (ex.: http://127.0.0.1:8000), em vez do APP_URL,
+     * para a imagem abrir mesmo quando o APP_URL do .env não tem a porta certa.
+     */
     public function getAvatarUrlAttribute(): ?string
     {
-        return $this->avatar_path ? Storage::disk('public')->url($this->avatar_path) : null;
+        return $this->avatar_path ? asset('storage/'.$this->avatar_path) : null;
     }
 
     // ---------- Relações do personal ----------
@@ -94,6 +97,17 @@ class User extends Authenticatable
     public function studentLinks(): HasMany
     {
         return $this->hasMany(TrainerStudent::class, 'trainer_id');
+    }
+
+    /** Aulas semanais que o personal dá */
+    public function trainerLessons(): HasMany
+    {
+        return $this->hasMany(Lesson::class, 'trainer_id');
+    }
+
+    public function scheduleBlocks(): HasMany
+    {
+        return $this->hasMany(ScheduleBlock::class, 'trainer_id');
     }
 
     // ---------- Relações do aluno ----------
@@ -112,6 +126,11 @@ class User extends Authenticatable
     public function lessons(): HasMany
     {
         return $this->hasMany(Lesson::class, 'student_id');
+    }
+
+    public function dietPlans(): HasMany
+    {
+        return $this->hasMany(DietPlan::class, 'student_id');
     }
 
     public function bodyMeasurements(): HasMany

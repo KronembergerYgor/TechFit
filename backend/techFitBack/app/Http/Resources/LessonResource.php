@@ -2,10 +2,11 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Lesson;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/** @mixin \App\Models\Lesson */
+/** @mixin Lesson */
 class LessonResource extends JsonResource
 {
     public function toArray(Request $request): array
@@ -18,6 +19,12 @@ class LessonResource extends JsonResource
             'title' => $this->title,
             'location_name' => $this->location_name,
             'location_address' => $this->location_address,
+            // o aluno vê o personal; o personal vê o aluno
+            'student' => $this->whenLoaded('student', fn () => [
+                'id' => $this->student->id,
+                'name' => $this->student->name,
+                'whatsapp' => $this->student->cell_phone,
+            ]),
             'trainer' => $this->whenLoaded('trainer', fn () => [
                 'id' => $this->trainer->id,
                 'name' => $this->trainer->name,

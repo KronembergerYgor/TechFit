@@ -34,7 +34,7 @@ class StudentRulesTest extends TestCase
         $this->assertSame(-2, $vencido->daysUntilDue($hoje));
         $this->assertTrue($vencido->isOverdue($hoje));
 
-        $semData = new TrainerStudent();
+        $semData = new TrainerStudent;
         $this->assertNull($semData->daysUntilDue($hoje));
         $this->assertFalse($semData->isOverdue($hoje));
     }

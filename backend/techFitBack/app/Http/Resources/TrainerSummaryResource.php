@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -9,7 +10,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * Dados básicos de um personal para o aluno.
  * `whatsapp` vem preenchido só quando faz sentido mostrar (definido por quem monta a resposta).
  *
- * @mixin \App\Models\User
+ * @mixin User
  */
 class TrainerSummaryResource extends JsonResource
 {

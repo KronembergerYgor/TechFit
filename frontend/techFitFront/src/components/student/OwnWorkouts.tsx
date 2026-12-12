@@ -1,4 +1,5 @@
 import Panel from "../ui/Panel";
+import LoadState from "../ui/LoadState";
 import OwnDayWorkout from "./OwnDayWorkout";
 import { DIAS_CURTOS, weekdayIndex } from "../../utils/date";
 import { useOwnWorkouts } from "../../hooks/useOwnWorkouts";
@@ -13,9 +14,11 @@ interface OwnWorkoutsProps {
 
 /** Treinos criados pelo aluno: escolhe o dia da semana e cria/edita o treino daquele dia (um por dia) */
 export default function OwnWorkouts({ dia, onSelectDia }: OwnWorkoutsProps) {
-  const { semana, salvarDia, excluirDia } = useOwnWorkouts();
+  const { semana, loading, error, reload, salvarDia, excluirDia } = useOwnWorkouts();
   const hoje = weekdayIndex(new Date());
   const total = Object.keys(semana).length;
+
+  if (loading || error) return <LoadState loading={loading} error={error} onRetry={reload} label="Carregando seus treinos..." />;
 
   return (
     <>
@@ -53,7 +56,7 @@ export default function OwnWorkouts({ dia, onSelectDia }: OwnWorkoutsProps) {
           key={dia}
           diaLabel={DIAS_LONGOS[dia]}
           treino={semana[dia]}
-          onSave={(treino) => salvarDia(dia, treino)}
+          onSave={(dados) => salvarDia(dia, dados)}
           onDelete={() => excluirDia(dia)}
         />
       </Panel>

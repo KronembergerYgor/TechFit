@@ -1,4 +1,4 @@
-import type { Workout } from "../../data/studentAreaMock";
+import type { Workout } from "../../types/student";
 
 interface WorkoutTabsProps {
   treinos: Workout[];

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Exercise } from "../../data/studentAreaMock";
+import type { Exercise } from "../../types/student";
 
 interface ExerciseFormProps {
   inicial?: Exercise;

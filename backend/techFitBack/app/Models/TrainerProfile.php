@@ -9,11 +9,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /** Dados profissionais do personal (CREF, cidade, bio, especialidades) */
 class TrainerProfile extends Model
 {
-    protected $fillable = ['user_id', 'cref', 'city', 'bio', 'show_whatsapp'];
+    protected $fillable = ['user_id', 'cref', 'city', 'bio', 'show_whatsapp', 'default_monthly_fee', 'subscription_due_date'];
 
     protected function casts(): array
     {
-        return ['show_whatsapp' => 'boolean'];
+        return [
+            'show_whatsapp' => 'boolean',
+            'default_monthly_fee' => 'decimal:2',
+            'subscription_due_date' => 'date',
+        ];
     }
 
     public function user(): BelongsTo

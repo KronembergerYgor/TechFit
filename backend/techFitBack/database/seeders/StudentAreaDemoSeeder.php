@@ -3,8 +3,12 @@
 namespace Database\Seeders;
 
 use App\Models\BodyMeasurement;
+use App\Models\DietPlan;
 use App\Models\Lesson;
+use App\Models\LessonRecord;
+use App\Models\Payment;
 use App\Models\Roles;
+use App\Models\ScheduleBlock;
 use App\Models\TrainerProfile;
 use App\Models\TrainerStudent;
 use App\Models\User;
@@ -12,7 +16,7 @@ use App\Models\Workout;
 use Illuminate\Database\Seeder;
 
 /**
- * Dados de demonstração da área do aluno (NÃO roda no DatabaseSeeder).
+ * Dados de demonstração das áreas do aluno e do personal (NÃO roda no DatabaseSeeder).
  *   php artisan db:seed --class=StudentAreaDemoSeeder
  * Logins criados (senha "password"): aluno.demo@techfit.test, carlos.demo@techfit.test, fernanda.demo@techfit.test
  * Pode rodar mais de uma vez: reaproveita os usuários pelo e-mail.
@@ -31,7 +35,7 @@ class StudentAreaDemoSeeder extends Seeder
         $this->profile($carlos, 'São Paulo/SP', '10 anos de experiência com hipertrofia.', ['Musculação', 'Emagrecimento'], true);
         $this->profile($fernanda, 'São Paulo/SP', 'Treinos ao ar livre e corrida.', ['Funcional', 'Corrida'], false);
 
-        TrainerStudent::updateOrCreate(
+        $vinculoCarlos = TrainerStudent::updateOrCreate(
             ['trainer_id' => $carlos->id, 'student_id' => $aluno->id],
             ['monthly_fee' => 250, 'next_due_date' => now()->addDays(5), 'notes' => 'Priorize a execução antes de aumentar a carga.', 'active' => true],
         );
@@ -44,6 +48,10 @@ class StudentAreaDemoSeeder extends Seeder
         $aluno->workouts()->delete();
         $aluno->lessons()->delete();
         $aluno->bodyMeasurements()->delete();
+        $aluno->dietPlans()->delete();
+        $vinculoCarlos->payments()->delete();
+        $carlos->scheduleBlocks()->delete();
+        LessonRecord::where('student_id', $aluno->id)->delete();
 
         $this->workout($aluno, $carlos, 'Treino A', 'Peito e Tríceps', [0], [['Supino reto', 4, '10', '40 kg', '90s'], ['Tríceps corda', 4, '12', '20 kg', '60s']]);
         $this->workout($aluno, $carlos, 'Treino B', 'Costas e Bíceps', [2], [['Puxada frontal', 4, '10', '45 kg', '90s'], ['Rosca direta', 3, '12', '20 kg', '60s']]);
@@ -58,6 +66,26 @@ class StudentAreaDemoSeeder extends Seeder
                 'location_address' => 'Rua das Flores, 123 — Centro, São Paulo/SP',
             ]);
         }
+
+        // ---------- lado do personal: dieta, pagamentos, horário travado e histórico ----------
+        DietPlan::create([
+            'trainer_id' => $carlos->id, 'student_id' => $aluno->id, 'title' => 'Plano de hipertrofia',
+            'guidelines' => 'Beba 3L de água por dia e evite ultraprocessados.',
+            'meals' => [
+                ['name' => 'Café da manhã', 'time' => '07:30', 'items' => '3 ovos, 2 fatias de pão integral, 1 fruta'],
+                ['name' => 'Almoço', 'time' => '12:30', 'items' => 'Arroz, feijão, 150g de frango e salada'],
+            ],
+        ]);
+        foreach ([2, 1] as $mesesAtras) {
+            Payment::create(['trainer_student_id' => $vinculoCarlos->id, 'amount' => 250, 'paid_at' => now()->subMonthsNoOverflow($mesesAtras)->toDateString()]);
+        }
+        ScheduleBlock::create(['trainer_id' => $carlos->id, 'weekday' => 0, 'start_time' => '12:00', 'end_time' => '14:00', 'reason' => 'Almoço']);
+        $aulaSegunda = $aluno->lessons()->where('trainer_id', $carlos->id)->where('weekday', 0)->first();
+        LessonRecord::create([
+            'lesson_id' => $aulaSegunda->id, 'trainer_id' => $carlos->id, 'student_id' => $aluno->id,
+            'date' => now()->subWeek()->startOfWeek()->toDateString(), 'status' => LessonRecord::DONE, 'title' => $aulaSegunda->title,
+        ]);
+        $carlos->trainerProfile->update(['default_monthly_fee' => 250, 'subscription_due_date' => now()->addDays(20)]);
 
         foreach ([[3, 82.4, 34.1, 22.5], [2, 80.9, 34.8, 21.0], [1, 79.6, 35.4, 19.8]] as [$meses, $peso, $massa, $gordura]) {
             BodyMeasurement::create([

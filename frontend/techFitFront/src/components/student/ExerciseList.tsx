@@ -1,5 +1,5 @@
 import { FaPen, FaTrashAlt } from "react-icons/fa";
-import type { Exercise } from "../../data/studentAreaMock";
+import type { Exercise } from "../../types/student";
 
 interface ExerciseListProps {
   exercicios: Exercise[];

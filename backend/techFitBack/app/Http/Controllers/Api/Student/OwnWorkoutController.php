@@ -6,10 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Student\SaveOwnWorkoutRequest;
 use App\Http\Resources\WorkoutResource;
 use App\Models\Workout;
+use App\Services\WorkoutService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Facades\DB;
 
 /**
  * Treinos criados pelo próprio aluno: no máximo UM por dia da semana (0 = segunda ... 6 = domingo).
@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\DB;
  */
 class OwnWorkoutController extends Controller
 {
+    public function __construct(private readonly WorkoutService $workouts) {}
+
     /** GET /student/own-workouts — treinos próprios da semana */
     public function index(Request $request): AnonymousResourceCollection
     {
@@ -33,20 +35,13 @@ class OwnWorkoutController extends Controller
     {
         $dados = $request->validated();
 
-        $treino = DB::transaction(function () use ($request, $weekday, $dados) {
-            $treino = Workout::updateOrCreate(
-                ['student_id' => $request->user()->id, 'trainer_id' => null, 'weekday' => $weekday],
-                ['name' => $dados['name'], 'focus' => $dados['focus'] ?? null],
-            );
+        $treino = Workout::updateOrCreate(
+            ['student_id' => $request->user()->id, 'trainer_id' => null, 'weekday' => $weekday],
+            ['name' => $dados['name'], 'focus' => $dados['focus'] ?? null],
+        );
 
-            // a lista enviada substitui a anterior, na ordem recebida
-            $treino->exercises()->delete();
-            foreach ($dados['exercises'] as $posicao => $ex) {
-                $treino->exercises()->create([...$ex, 'position' => $posicao]);
-            }
-
-            return $treino;
-        });
+        // a lista enviada substitui a anterior, na ordem recebida
+        $this->workouts->syncExercises($treino, $dados['exercises']);
 
         return new WorkoutResource($treino->load('exercises'));
     }

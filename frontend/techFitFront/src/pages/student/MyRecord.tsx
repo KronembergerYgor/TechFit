@@ -1,4 +1,5 @@
 // Aluno — "Minha Ficha": cadastro, edição e exclusão de medidas físicas + indicadores (peso, IMC...).
+// Dados da API (/student/measurements).
 import { useState } from "react";
 import SectionHeader from "../../components/ui/SectionHeader";
 import EmptyState from "../../components/ui/EmptyState";
@@ -6,11 +7,14 @@ import { toInputDate } from "../../utils/date";
 import PageHeader from "../../components/ui/PageHeader";
 import Panel from "../../components/ui/Panel";
 import CardStatus from "../../components/ui/CardStatus";
+import LoadState from "../../components/ui/LoadState";
+import { useApiData } from "../../hooks/useApiData";
+import { createMeasurement, deleteMeasurement, errosDaMedida, getMeasurements, updateMeasurement } from "../../services/studentApi";
+import type { ApiErrorResponse } from "../../types/Api";
 import "../../styles/StudentArea.css";
 
 import { FaWeight, FaRulerVertical, FaHeartbeat, FaDumbbell, FaPlus, FaPen, FaTrashAlt, FaTimes } from "react-icons/fa";
-import { bodyRecords } from "../../data/studentAreaMock";
-import type { BodyRecord } from "../../data/studentAreaMock";
+import type { BodyRecord, BodyRecordInput } from "../../types/student";
 
 // campos opcionais do formulário (além de data, peso e altura)
 const CAMPOS_EXTRAS: { chave: keyof BodyRecord; label: string; unidade: string }[] = [
@@ -92,11 +96,13 @@ function variacao(atual?: number, anterior?: number, unidade = "kg") {
 }
 
 export default function MyRecord() {
-  // TODO: carregar/salvar na API quando o endpoint existir (hoje fica só na memória da página)
-  const [registros, setRegistros] = useState<BodyRecord[]>(bodyRecords);
+  const { data, loading, error, reload, setData: setRegistros } = useApiData(getMeasurements);
+  const registros = data ?? [];
   const [form, setForm] = useState<FormState | null>(null);
   const [editandoId, setEditandoId] = useState<number | null>(null);
   const [erros, setErros] = useState<Partial<Record<keyof FormState, string>>>({});
+  const [salvando, setSalvando] = useState(false);
+  const [erroGeral, setErroGeral] = useState("");
 
   const ordenados = [...registros].sort((a, b) => b.data.localeCompare(a.data));
   const atual = ordenados[0];
@@ -121,13 +127,19 @@ export default function MyRecord() {
     setErros({});
   }
 
-  function excluir(r: BodyRecord) {
+  async function excluir(r: BodyRecord) {
     if (!window.confirm(`Excluir a medição de ${dataBR(r.data)}?`)) return;
-    setRegistros((lista) => lista.filter((x) => x.id !== r.id));
-    if (editandoId === r.id) fechar();
+    setErroGeral("");
+    try {
+      await deleteMeasurement(r.id);
+      setRegistros((lista) => (lista ?? []).filter((x) => x.id !== r.id));
+      if (editandoId === r.id) fechar();
+    } catch (err) {
+      setErroGeral((err as ApiErrorResponse).message || "Não foi possível excluir.");
+    }
   }
 
-  function salvar(e: React.FormEvent) {
+  async function salvar(e: React.FormEvent) {
     e.preventDefault();
     if (!form) return;
 
@@ -146,8 +158,7 @@ export default function MyRecord() {
     setErros(novosErros);
     if (Object.keys(novosErros).length > 0) return;
 
-    const registro: BodyRecord = {
-      id: editandoId ?? Date.now(),
+    const registro: BodyRecordInput = {
       data: form.data,
       peso: peso as number,
       altura: altura as number,
@@ -159,10 +170,22 @@ export default function MyRecord() {
       coxa: num(form.coxa),
     };
 
-    setRegistros((lista) =>
-      editandoId === null ? [...lista, registro] : lista.map((x) => (x.id === editandoId ? registro : x))
-    );
-    fechar();
+    // validação rápida no front acima; a validação definitiva é a do backend
+    setSalvando(true);
+    setErroGeral("");
+    try {
+      const salvo = editandoId === null ? await createMeasurement(registro) : await updateMeasurement(editandoId, registro);
+      setRegistros((lista) =>
+        editandoId === null ? [...(lista ?? []), salvo] : (lista ?? []).map((x) => (x.id === editandoId ? salvo : x)),
+      );
+      fechar();
+    } catch (err) {
+      const api = err as ApiErrorResponse;
+      setErros(errosDaMedida(api.errors));
+      if (!api.errors) setErroGeral(api.message || "Não foi possível salvar.");
+    } finally {
+      setSalvando(false);
+    }
   }
 
   function campo(chave: keyof FormState, label: string, unidade?: string, tipo = "text") {
@@ -198,6 +221,12 @@ export default function MyRecord() {
         }
       />
 
+      {erroGeral && <div className="al-alert mb-3" role="alert">{erroGeral}</div>}
+
+      {loading || error ? (
+        <LoadState loading={loading} error={error} onRetry={reload} label="Carregando sua ficha..." />
+      ) : (
+      <>
       {/* Indicadores da medição mais recente */}
       <div className="row g-3 mb-4">
         <div className="col-12 col-sm-6 col-xl-3">
@@ -231,7 +260,9 @@ export default function MyRecord() {
           </div>
           <div className="d-flex flex-column flex-sm-row justify-content-end gap-2 mt-4">
             <button type="button" className="al-btn-secondary" onClick={fechar}>Cancelar</button>
-            <button type="submit" className="st-new">{editandoId === null ? "Adicionar" : "Salvar alterações"}</button>
+            <button type="submit" className="st-new" disabled={salvando}>
+              {salvando ? "Salvando..." : editandoId === null ? "Adicionar" : "Salvar alterações"}
+            </button>
           </div>
         </form>
       )}
@@ -308,6 +339,8 @@ export default function MyRecord() {
           </>
         )}
       </Panel>
+      </>
+      )}
     </>
   );
 }

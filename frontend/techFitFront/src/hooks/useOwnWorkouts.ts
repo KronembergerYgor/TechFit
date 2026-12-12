@@ -1,44 +1,29 @@
-import { useEffect, useState } from 'react';
-import { defaultOwnWeek } from '../data/studentAreaMock';
-import type { OwnWeek, Workout } from '../data/studentAreaMock';
-
-// TODO: trocar o localStorage pela API (treinos do aluno por dia da semana) quando o endpoint existir
-const STORAGE_KEY = 'techfit_own_week';
-
-function carregar(): OwnWeek {
-  try {
-    const salvo = localStorage.getItem(STORAGE_KEY);
-    return salvo ? (JSON.parse(salvo) as OwnWeek) : defaultOwnWeek;
-  } catch {
-    return defaultOwnWeek;
-  }
-}
+import { useApiData } from './useApiData';
+import { deleteOwnWorkout, getOwnWorkouts, saveOwnWorkout } from '../services/studentApi';
+import type { Workout } from '../types/student';
 
 /**
- * Treinos criados pelo próprio aluno. Regra: no máximo UM treino por dia da semana
- * (0 = segunda ... 6 = domingo); cada um pode ser criado, editado e excluído.
- * Por enquanto ficam salvos no navegador, então aparecem no Dashboard e sobrevivem ao recarregar.
+ * Treinos criados pelo próprio aluno (API /student/own-workouts).
+ * Regra: no máximo UM treino por dia da semana (0 = segunda ... 6 = domingo).
  */
 export function useOwnWorkouts() {
-  const [semana, setSemana] = useState<OwnWeek>(carregar);
+  const { data, loading, error, reload, setData } = useApiData(getOwnWorkouts);
+  const semana = data ?? {};
 
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(semana));
-  }, [semana]);
-
-  /** Cria ou atualiza o treino de um dia */
-  function salvarDia(dia: number, treino: Workout) {
-    setSemana((atual) => ({ ...atual, [dia]: { ...treino, id: `dia-${dia}` } }));
+  /** Cria ou atualiza o treino do dia (lança o erro da API para a tela mostrar) */
+  async function salvarDia(dia: number, treino: Pick<Workout, 'nome' | 'foco' | 'exercicios'>) {
+    const salvo = await saveOwnWorkout(dia, treino);
+    setData((atual) => ({ ...atual, [dia]: salvo }));
   }
 
-  /** Remove o treino de um dia */
-  function excluirDia(dia: number) {
-    setSemana((atual) => {
+  async function excluirDia(dia: number) {
+    await deleteOwnWorkout(dia);
+    setData((atual) => {
       const nova = { ...atual };
       delete nova[dia];
       return nova;
     });
   }
 
-  return { semana, salvarDia, excluirDia };
+  return { semana, loading, error, reload, salvarDia, excluirDia };
 }

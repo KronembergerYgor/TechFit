@@ -2,13 +2,14 @@
 
 namespace App\Http\Resources;
 
+use App\Models\TrainerStudent;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * Um personal com quem o aluno tem vínculo: dados, mensalidade (só status), observações e treinos.
  *
- * @mixin \App\Models\TrainerStudent
+ * @mixin TrainerStudent
  */
 class TrainerLinkResource extends JsonResource
 {

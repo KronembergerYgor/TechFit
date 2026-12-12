@@ -9,6 +9,7 @@ class Roles extends Model
 {
     /** Perfis do sistema (mesma regra do front: utils/profile.ts) */
     public const STUDENT = 'aluno';
+
     public const TRAINER = 'personal';
 
     protected $fillable = ['name'];
