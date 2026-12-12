@@ -112,7 +112,9 @@ export default function Topbar({ user, onMenuClick }: TopbarProps) {
             aria-expanded="false"
             aria-label="Menu do perfil"
           >
-            <span className="topbar__avatar">{nome ? initials(nome) : <FaRegUser />}</span>
+            <span className="topbar__avatar">
+              {user?.avatar_url ? <img src={user.avatar_url} alt="" className="topbar__avatar-img" /> : nome ? initials(nome) : <FaRegUser />}
+            </span>
             <span className="topbar__profile-text">
               <span className="topbar__name">{nome || "Carregando..."}</span>
               <span className="topbar__role">{roleLabel(user)}</span>
@@ -127,17 +129,12 @@ export default function Topbar({ user, onMenuClick }: TopbarProps) {
               <span className="text-secondary small d-block text-truncate">{user?.email}</span>
             </li>
             <li><hr className="dropdown-divider" /></li>
-            {/* Configurações por enquanto só existe para o personal */}
-            {getProfile(user) === "personal" && (
-              <>
-                <li>
-                  <Link className="dropdown-item" to="/configuracoes">
-                    <FaCog /> Configurações
-                  </Link>
-                </li>
-                <li><hr className="dropdown-divider" /></li>
-              </>
-            )}
+            <li>
+              <Link className="dropdown-item" to={getProfile(user) === "aluno" ? "/aluno/configuracoes" : "/configuracoes"}>
+                <FaCog /> Configurações
+              </Link>
+            </li>
+            <li><hr className="dropdown-divider" /></li>
             <li>
               <button type="button" className="dropdown-item text-danger" onClick={logout} disabled={loggingOut}>
                 <FaSignOutAlt /> {loggingOut ? "Saindo..." : "Sair"}

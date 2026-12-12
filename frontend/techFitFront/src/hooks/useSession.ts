@@ -33,5 +33,5 @@ export function useSession() {
     };
   }, []);
 
-  return { status, user };
+  return { status, user, setUser };
 }

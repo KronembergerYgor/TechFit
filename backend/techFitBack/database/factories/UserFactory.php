@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Roles;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -30,6 +31,7 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'status_active' => true,
         ];
     }
 
@@ -41,5 +43,22 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
         ]);
+    }
+
+    /** Usuário com perfil de aluno (cria o role "Aluno" se não existir) */
+    public function student(): static
+    {
+        return $this->state(fn () => ['role_id' => Roles::firstOrCreate(['name' => 'Aluno'])->id]);
+    }
+
+    /** Usuário com perfil de personal (cria o role "Personal" se não existir) */
+    public function trainer(): static
+    {
+        return $this->state(fn () => ['role_id' => Roles::firstOrCreate(['name' => 'Personal'])->id]);
+    }
+
+    public function inactive(): static
+    {
+        return $this->state(fn () => ['status_active' => false]);
     }
 }

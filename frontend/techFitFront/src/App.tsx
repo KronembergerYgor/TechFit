@@ -24,6 +24,7 @@ import MyWorkouts from './pages/student/MyWorkouts';
 import Professionals from './pages/student/Professionals';
 import MyRecord from './pages/student/MyRecord';
 import StudentSchedule from './pages/student/StudentSchedule';
+import StudentSettings from './pages/student/StudentSettings';
 import RoleRoute from './components/routes/RoleRoute';
 import Unauthorized from './pages/public/Unauthorized';
 import ForgotPassword from './pages/public/ForgotPassword';
@@ -89,6 +90,7 @@ function App() {
             <Route path="/aluno/profissionais" element={<Professionals />} />
             <Route path="/aluno/ficha" element={<MyRecord />} />
             <Route path="/aluno/agenda" element={<StudentSchedule />} />
+            <Route path="/aluno/configuracoes" element={<StudentSettings />} />
           </Route>
         </Route>
       </Route>

@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/** @mixin \App\Models\Workout */
+class WorkoutResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'focus' => $this->focus,
+            'is_own' => $this->isOwn(),
+            // treino próprio: um dia; treino do personal: lista de dias (0 = segunda ... 6 = domingo)
+            'weekday' => $this->when($this->isOwn(), $this->weekday),
+            'weekdays' => $this->when(! $this->isOwn(), $this->weekdays ?? []),
+            'exercises' => ExerciseResource::collection($this->whenLoaded('exercises')),
+        ];
+    }
+}

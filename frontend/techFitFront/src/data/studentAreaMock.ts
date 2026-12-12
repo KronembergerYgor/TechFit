@@ -22,6 +22,13 @@ export interface Workout {
   exercicios: Exercise[];
 }
 
+/** Plano de treinos: treinos (A, B, C...) + qual treino é feito em cada dia da semana */
+export interface WorkoutPlan {
+  treinos: Workout[];
+  /** treino de cada dia da semana (0 = segunda ... 6 = domingo) */
+  diasTreino: Partial<Record<number, string>>;
+}
+
 export interface LinkedTrainer {
   id: number;
   nome: string;
@@ -134,6 +141,27 @@ export function vencimentoDe(trainer: LinkedTrainer, hoje = new Date()) {
 export function diasParaVencimento(trainer: LinkedTrainer, hoje = new Date()) {
   return diffDays(hoje, vencimentoDe(trainer, hoje));
 }
+
+// ---------- Treinos criados pelo próprio aluno ----------
+/**
+ * Treinos próprios do aluno: no máximo UM por dia da semana (0 = segunda ... 6 = domingo).
+ * Ficam além dos treinos passados pelos personais.
+ */
+export type OwnWeek = Partial<Record<number, Workout>>;
+
+/** Semana de exemplo: só o domingo tem treino próprio (editável em "Meus Treinos") */
+export const defaultOwnWeek: OwnWeek = {
+  6: {
+    id: "dia-6",
+    nome: "Cardio de domingo",
+    foco: "Cardio e abdômen",
+    exercicios: [
+      { nome: "Esteira (corrida leve)", series: 1, repeticoes: "20 min", descanso: "—" },
+      { nome: "Bicicleta ergométrica", series: 1, repeticoes: "15 min", descanso: "—" },
+      { nome: "Abdominal supra", series: 3, repeticoes: "20", descanso: "45s" },
+    ],
+  },
+};
 
 // ---------- Agenda do aluno (aulas marcadas pelos personais) ----------
 export interface StudentClass {

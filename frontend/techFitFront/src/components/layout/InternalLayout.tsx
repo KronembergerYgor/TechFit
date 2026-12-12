@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useOutletContext } from "react-router-dom";
 import Sidebar from "../header/Sidebar";
 import Topbar from "../header/Topbar";
-import { useAuthUser } from "../../hooks/useAuthUser";
+import type { AuthContext } from "../../hooks/useAuthUser";
 import { getProfile } from "../../utils/profile";
 import "../../styles/HeaderHomePage.css";
 import "../../styles/BodyPageInit.css";
@@ -14,7 +14,8 @@ import "../../styles/InternalPages.css";
  * O usuário logado vem do PrivateRoute (GET /me) e é repassado às páginas via useAuthUser().
  */
 export default function InternalLayout() {
-  const user = useAuthUser();
+  const contexto = useOutletContext<AuthContext>();
+  const user = contexto.user;
   const [menuAberto, setMenuAberto] = useState(false);
 
   return (
@@ -23,7 +24,7 @@ export default function InternalLayout() {
       <Sidebar profile={getProfile(user)} open={menuAberto} onClose={() => setMenuAberto(false)} />
 
       <main className="dashboard-layout__content">
-        <Outlet context={user} />
+        <Outlet context={contexto} />
       </main>
     </div>
   );

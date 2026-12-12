@@ -7,6 +7,7 @@ import PageHeader from "../../components/ui/PageHeader";
 import Panel from "../../components/ui/Panel";
 import { useAuthUser } from "../../hooks/useAuthUser";
 import { useNow } from "../../hooks/useNow";
+import { useOwnWorkouts } from "../../hooks/useOwnWorkouts";
 import { formatBRL, formatDate } from "../../utils/format";
 import { addDays, weekdayIndex, countdownLabel, longDayLabel } from "../../utils/date";
 import "../../styles/StudentArea.css";
@@ -21,7 +22,7 @@ import {
   FaBed,
 } from "react-icons/fa";
 import { linkedTrainers, studentClasses, vencimentoDe, diasParaVencimento } from "../../data/studentAreaMock";
-import type { StudentClass } from "../../data/studentAreaMock";
+import type { StudentClass, Workout, WorkoutPlan } from "../../data/studentAreaMock";
 
 /** Próxima ocorrência (data + hora) de uma aula semanal a partir de agora */
 function proximaOcorrencia(aula: StudentClass, agora: Date) {
@@ -44,15 +45,29 @@ function vencimentoTexto(dias: number) {
 export default function StudentDashboard() {
   const user = useAuthUser();
   const agora = useNow();
+  const { semana: semanaPropria } = useOwnWorkouts();
   const primeiroNome = user?.name?.split(" ")[0] ?? "";
 
   // ---------- treino do dia ----------
+  // prioridade para o treino passado por um personal; se não houver, usa o treino criado pelo aluno
   const hojeIdx = weekdayIndex(agora);
-  const treinoHoje = linkedTrainers
-    .map((t) => {
-      const id = t.diasTreino[hojeIdx];
-      const treino = id ? t.treinos.find((w) => w.id === id) : undefined;
-      return treino ? { trainer: t, treino } : null;
+  const planos = [
+    ...linkedTrainers.map((t) => ({ plano: t, responsavel: `Professor(a): ${t.nome}`, secao: String(t.id) })),
+    // treinos próprios: um por dia da semana -> vira um "plano" com o mapa dia -> treino
+    {
+      plano: {
+        treinos: Object.values(semanaPropria).filter((t): t is Workout => Boolean(t)),
+        diasTreino: Object.fromEntries(Object.entries(semanaPropria).map(([d, t]) => [d, t?.id])) as WorkoutPlan["diasTreino"],
+      },
+      responsavel: "Treino criado por você",
+      secao: "eu",
+    },
+  ];
+  const treinoHoje = planos
+    .map(({ plano, responsavel, secao }) => {
+      const id = plano.diasTreino[hojeIdx];
+      const treino = id ? plano.treinos.find((w) => w.id === id) : undefined;
+      return treino ? { treino, responsavel, secao } : null;
     })
     .find(Boolean);
 
@@ -100,9 +115,9 @@ export default function StudentDashboard() {
             {treinoHoje ? (
               <>
                 <span className="al-card__value">{treinoHoje.treino.nome} — {treinoHoje.treino.foco}</span>
-                <span className="text-secondary small">Professor(a): {treinoHoje.trainer.nome}</span>
+                <span className="text-secondary small">{treinoHoje.responsavel}</span>
                 <span className="text-secondary small">{treinoHoje.treino.exercicios.length} exercícios</span>
-                <Link to={`/aluno/treinos?personal=${treinoHoje.trainer.id}&treino=${treinoHoje.treino.id}`} className="al-card__link">
+                <Link to={treinoHoje.secao === "eu" ? `/aluno/treinos?personal=eu&dia=${hojeIdx}` : `/aluno/treinos?personal=${treinoHoje.secao}&treino=${treinoHoje.treino.id}`} className="al-card__link">
                   Ver treino completo
                 </Link>
               </>

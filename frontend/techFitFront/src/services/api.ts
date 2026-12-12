@@ -1,3 +1,4 @@
+// Comunicação com a API (Laravel + Sanctum). O token fica no localStorage.
 const API_URL = import.meta.env.VITE_API_URL;
 const TOKEN_KEY = 'techfit_token';
 
@@ -13,41 +14,48 @@ export function clearToken() {
   localStorage.removeItem(TOKEN_KEY);
 }
 
-function getHeaders(): HeadersInit {
+/**
+ * Faz a requisição e devolve o JSON. Em erro (status >= 400), lança o JSON da API
+ * (formato ApiErrorResponse: { message, errors? }).
+ * `body` pode ser um objeto (vira JSON) ou FormData (upload de arquivo).
+ */
+async function request<T>(method: string, endpoint: string, body?: object | FormData): Promise<T> {
   const token = getToken();
-  return {
-    'Content-Type': 'application/json',
-    Accept: 'application/json',
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-  };
-}
+  const isForm = body instanceof FormData;
 
-export async function apiGet<T>(endpoint: string): Promise<T> {
   const response = await fetch(`${API_URL}${endpoint}`, {
-    headers: getHeaders(),
+    method,
+    headers: {
+      Accept: 'application/json',
+      // no FormData o navegador define o Content-Type (com o boundary) sozinho
+      ...(body && !isForm ? { 'Content-Type': 'application/json' } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
   });
 
-  const data = await response.json();
+  const text = await response.text();
+  const data = text ? JSON.parse(text) : null;
 
   if (!response.ok) {
-    throw data;
+    throw data ?? { message: `Erro ${response.status}` };
   }
 
-  return data;
+  return data as T;
 }
 
-export async function apiPost<T>(endpoint: string, body: object): Promise<T> {
-  const response = await fetch(`${API_URL}${endpoint}`, {
-    method: 'POST',
-    headers: getHeaders(),
-    body: JSON.stringify(body),
-  });
+export function apiGet<T>(endpoint: string): Promise<T> {
+  return request<T>('GET', endpoint);
+}
 
-  const data = await response.json();
+export function apiPost<T>(endpoint: string, body: object | FormData): Promise<T> {
+  return request<T>('POST', endpoint, body);
+}
 
-  if (!response.ok) {
-    throw data;
-  }
+export function apiPut<T>(endpoint: string, body: object): Promise<T> {
+  return request<T>('PUT', endpoint, body);
+}
 
-  return data;
+export function apiDelete<T>(endpoint: string, body?: object): Promise<T> {
+  return request<T>('DELETE', endpoint, body);
 }

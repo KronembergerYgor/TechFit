@@ -7,5 +7,7 @@ export interface AuthUser {
   name: string;
   email: string;
   cell_phone?: string | null;
+  /** URL pública da foto de perfil (null se não tiver) */
+  avatar_url?: string | null;
   role?: Pick<Role, 'id' | 'name'> | null;
 }

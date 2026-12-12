@@ -1,5 +1,5 @@
-import { Navigate, Outlet } from 'react-router-dom';
-import { useAuthUser } from '../../hooks/useAuthUser';
+import { Navigate, Outlet, useOutletContext } from 'react-router-dom';
+import type { AuthContext } from '../../hooks/useAuthUser';
 import { getProfile, homePath } from '../../utils/profile';
 import type { Profile } from '../../utils/profile';
 
@@ -13,10 +13,11 @@ interface RoleRouteProps {
  * Deve ficar dentro do PrivateRoute (que carrega o usuário pelo GET /me).
  */
 export default function RoleRoute({ allow }: RoleRouteProps) {
-  const user = useAuthUser();
+  const contexto = useOutletContext<AuthContext>();
+  const user = contexto.user;
   const profile = getProfile(user);
 
-  if (profile === allow) return <Outlet context={user} />;
+  if (profile === allow) return <Outlet context={contexto} />;
 
   if (profile) return <Navigate to={homePath(profile)} replace />;
 

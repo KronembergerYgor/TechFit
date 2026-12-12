@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
 // Personal — "Configurações": dados pessoais, assinatura do TechFit e segurança.
 import PageHeader from "../../components/ui/PageHeader";
+import SettingsCard from "../../components/settings/SettingsCard";
+import SettingsField from "../../components/settings/SettingsField";
 import { ActiveBadge } from "../../components/ui/Badge";
 import { useAuthUser } from "../../hooks/useAuthUser";
 import { initials, formatBRL, maskCellPhone } from "../../utils/format";
@@ -19,55 +20,6 @@ import {
   FaRegCheckCircle,
 } from "react-icons/fa";
 import { subscription, defaultSettings } from "../../data/settingsMock";
-
-interface SettingsCardProps {
-  icon: ReactNode;
-  title: string;
-  children: ReactNode;
-}
-
-/** Card com título e ícone laranja (cada bloco da página) */
-function SettingsCard({ icon, title, children }: SettingsCardProps) {
-  return (
-    <section className="card border-0 shadow-sm rounded-4 h-100 cfg-card">
-      <h2 className="cfg-card__title">
-        <span className="cfg-card__icon">{icon}</span>
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
-
-interface FieldProps {
-  id: string;
-  icon: ReactNode;
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  type?: string;
-  placeholder?: string;
-}
-
-/** Campo editável com ícone e rótulo, sem "cara de input" até receber foco */
-function Field({ id, icon, label, value, onChange, type = "text", placeholder }: FieldProps) {
-  return (
-    <div className="cfg-field">
-      <span className="cfg-field__icon">{icon}</span>
-      <div className="cfg-field__body">
-        <label htmlFor={id} className="cfg-field__label">{label}</label>
-        <input
-          id={id}
-          type={type}
-          className="cfg-field__input"
-          value={value}
-          placeholder={placeholder}
-          onChange={(e) => onChange(e.target.value)}
-        />
-      </div>
-    </div>
-  );
-}
 
 export default function Settings() {
   const user = useAuthUser();
@@ -131,10 +83,10 @@ export default function Settings() {
               </div>
 
               <div className="cfg-fields">
-                <Field id="cfg-nome" icon={<FaRegUser />} label="Nome" value={nome} onChange={setNome} />
-                <Field id="cfg-email" icon={<FaRegEnvelope />} label="E-mail" type="email" value={email} onChange={setEmail} />
-                <Field id="cfg-telefone" icon={<FaPhoneAlt />} label="Telefone" type="tel" placeholder="(00)00000-0000" value={telefone} onChange={(v) => setTelefone(maskCellPhone(v))} />
-                <Field id="cfg-cref" icon={<FaIdBadge />} label="CREF" value={cref} onChange={setCref} />
+                <SettingsField id="cfg-nome" icon={<FaRegUser />} label="Nome" value={nome} onChange={setNome} />
+                <SettingsField id="cfg-email" icon={<FaRegEnvelope />} label="E-mail" type="email" value={email} onChange={setEmail} />
+                <SettingsField id="cfg-telefone" icon={<FaPhoneAlt />} label="Telefone" type="tel" placeholder="(00)00000-0000" value={telefone} onChange={(v) => setTelefone(maskCellPhone(v))} />
+                <SettingsField id="cfg-cref" icon={<FaIdBadge />} label="CREF" value={cref} onChange={setCref} />
               </div>
             </div>
           </SettingsCard>

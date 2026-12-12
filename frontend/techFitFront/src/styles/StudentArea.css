@@ -411,3 +411,101 @@
     padding: 12px 20px;
   }
 }
+
+/* ---------- Treinos próprios do aluno (Meus Treinos) ---------- */
+.al-form {
+  padding: 16px;
+  border-top: 1px solid #f1f1f1;
+}
+
+.al-own-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+/* botão tracejado "+ Adicionar exercício" */
+.al-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  border: 1px dashed #f5821f;
+  border-radius: 8px;
+  background: #fffaf5;
+  color: #f5821f;
+  font-weight: 600;
+}
+
+.al-add:hover {
+  background: #fdf1e6;
+  transform: none;
+}
+
+@media (min-width: 768px) {
+  .al-form {
+    padding: 20px;
+  }
+  .al-own-bar {
+    padding: 10px 20px;
+  }
+}
+
+/* seletor de dia da semana dos treinos próprios */
+.al-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  padding: 12px 16px 16px;
+}
+
+.al-weekday {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  background: #fff;
+  color: #444;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.al-weekday:hover {
+  border-color: #f5821f;
+  background: #fff;
+  transform: none;
+}
+
+.al-weekday--today {
+  color: #f5821f;
+}
+
+.al-weekday--active,
+.al-weekday--active:hover {
+  border-color: #f5821f;
+  background: #f5821f;
+  color: #fff;
+}
+
+.al-weekday__dot,
+.al-weekday__empty {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.al-weekday__dot {
+  background: #f5821f;
+}
+
+.al-weekday--active .al-weekday__dot {
+  background: #fff;
+}

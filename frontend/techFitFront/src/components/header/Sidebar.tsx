@@ -40,6 +40,7 @@ const menuPorPerfil: Record<Profile, MenuItem[]> = {
     { label: "Profissionais", path: "/aluno/profissionais", icon: <FaSearch /> },
     { label: "Minha Ficha", path: "/aluno/ficha", icon: <FaClipboardList /> },
     { label: "Agenda", path: "/aluno/agenda", icon: <FaRegCalendarAlt /> },
+    { label: "Configurações", path: "/aluno/configuracoes", icon: <FaCog /> },
   ],
 };
 
