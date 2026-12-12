@@ -1,0 +1,413 @@
+/* Área do Aluno — mobile-first. Cor principal: #f5821f
+   Reaproveita InternalPages.css (componentes de components/ui) e Schedule.css (ag-toolbar).
+   Obs.: o App.css define um estilo global para "button", por isso aqui sobrescrevemos background/transform. */
+
+.text-orange {
+  color: #f5821f;
+}
+
+/* ---------- Alerta ---------- */
+.al-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid #f6d0d0;
+  border-radius: 10px;
+  background: #fdecec;
+  color: #b42318;
+  font-weight: 500;
+}
+
+/* ---------- Cards do dashboard ---------- */
+.al-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px;
+}
+
+.al-card--danger {
+  box-shadow: inset 0 0 0 1px #f6d0d0 !important;
+}
+
+.al-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.al-card__value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f1f1f;
+  line-height: 1.3;
+}
+
+.al-card__link {
+  margin-top: auto;
+  padding-top: 10px;
+  color: #f5821f;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.al-card__link:hover {
+  text-decoration: underline;
+}
+
+.al-countdown {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  margin-bottom: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fdeee1;
+  color: #f5821f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- Lista de exercícios ---------- */
+.al-exlist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.al-exlist__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.al-exlist__item:last-child {
+  border-bottom: none;
+}
+
+.al-exlist__num {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fdeee1;
+  color: #f5821f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.al-exlist__meta {
+  flex-shrink: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Lista de mensalidades ---------- */
+.al-paylist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.al-paylist__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.al-paylist__item:last-child {
+  border-bottom: none;
+}
+
+/* ---------- Meus Treinos ---------- */
+.al-trainers {
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+}
+
+.al-trainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  background: transparent;
+  color: #1f1f1f;
+}
+
+.al-trainer:hover {
+  background: #fafafa;
+  transform: none;
+}
+
+.al-trainer--active,
+.al-trainer--active:hover {
+  background: #fdf1e6;
+  box-shadow: inset 3px 0 0 #f5821f;
+}
+
+.al-trainer-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.al-trainer-pay {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.al-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 8px 0;
+  overflow-x: auto;
+  border-bottom: 1px solid #eee;
+}
+
+.al-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: #444;
+  font-size: 14px;
+}
+
+.al-tab:hover {
+  background: #fafafa;
+  transform: none;
+}
+
+.al-tab--active,
+.al-tab--active:hover {
+  background: transparent;
+  color: #f5821f;
+  box-shadow: inset 0 -2px 0 #f5821f;
+}
+
+.al-tab__sub {
+  font-size: 12px;
+  color: #6b6b6b;
+}
+
+/* ---------- Botões de contato (WhatsApp fica em InternalPages.css: .ui-whats) ---------- */
+.al-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  padding: 9px 16px;
+  border: 1px solid #f5821f;
+  border-radius: 8px;
+  background: #fff;
+  color: #f5821f;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.al-contact:hover {
+  background: #fdf1e6;
+  color: #f5821f;
+}
+
+.al-btn-secondary {
+  padding: 12px 22px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background: #fff;
+  color: #444;
+  font-weight: 600;
+}
+
+.al-btn-secondary:hover {
+  border-color: #bdbdbd;
+  background: #fff;
+  transform: none;
+}
+
+.al-danger:hover {
+  background: #fdecec;
+  color: #d32f2f;
+}
+
+/* ---------- Profissionais ---------- */
+.al-search-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.al-search {
+  max-width: 100%;
+}
+
+.al-pro {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+
+.al-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fdeee1;
+  color: #c96410;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Minha Ficha ---------- */
+.al-input {
+  height: 42px;
+  border-color: #e5e5e5;
+  border-radius: 8px;
+}
+
+.al-input:focus {
+  border-color: #f5821f;
+  box-shadow: 0 0 0 3px rgba(245, 130, 31, 0.15);
+}
+
+/* ---------- Agenda do aluno ---------- */
+.al-class {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  border-left: 3px solid #f5821f;
+  border-radius: 8px;
+  background: #fdf6ef;
+  font-size: 14px;
+}
+
+.al-class--compact {
+  padding: 10px;
+  font-size: 13px;
+}
+
+.al-class__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f5821f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.al-class__place {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+  color: #333;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.al-class__place:hover {
+  color: #f5821f;
+}
+
+.al-class__place svg {
+  color: #f5821f;
+}
+
+.al-week {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.al-week__col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: 1px solid #f1f1f1;
+}
+
+.al-week__col:last-child {
+  border-right: none;
+}
+
+.al-week__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 4px;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+  color: #6b6b6b;
+}
+
+.al-week__head strong {
+  font-size: 15px;
+  color: #1f1f1f;
+}
+
+.al-week__col--today .al-week__head,
+.al-week__col--today .al-week__head strong {
+  color: #f5821f;
+}
+
+.al-week__col--today {
+  background: #fffaf5;
+}
+
+.al-week__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 320px;
+  padding: 8px;
+}
+
+.al-week__empty {
+  margin-top: 16px;
+  color: #bdbdbd;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- Breakpoints ---------- */
+@media (min-width: 768px) {
+  .al-trainer-info {
+    padding: 18px 20px;
+  }
+  .al-search-bar {
+    padding: 18px 20px;
+  }
+  .al-search {
+    max-width: 420px;
+  }
+  .al-pro,
+  .al-card {
+    padding: 22px;
+  }
+  .al-exlist__item {
+    padding: 12px 20px;
+  }
+}

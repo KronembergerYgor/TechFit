@@ -1,6 +1,4 @@
-import { useState } from 'react';
-import logoFooter from '../../assets/logoFooter.png';
-import Button from '../Button';
+// Rodapé das páginas públicas.
 import { FaShieldAlt } from "react-icons/fa";
 
 

@@ -1,26 +1,25 @@
+// Tela "Redefinir senha": valida o link recebido por e-mail e grava a nova senha.
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import '../styles/LoginPage.css';
+import '../../styles/LoginPage.css';
 
-import TitlePageForm from '../components/TitlePageForm';
-import InputForm from '../components/InputForm';
-import Button from '../components/Button';
-import ModalWarning from '../components/ModalWarning';
-import LogoCompleta from '../assets/LogoCompleta.png';
+import TitlePageForm from '../../components/TitlePageForm';
+import InputForm from '../../components/InputForm';
+import Button from '../../components/Button';
+import ModalWarning from '../../components/ModalWarning';
+import LogoCompleta from '../../assets/LogoCompleta.png';
 import { MdBlock } from "react-icons/md";
 import { FaCheckCircle } from "react-icons/fa";
 
-import { apiPost } from '../services/api';
+import { apiPost } from '../../services/api';
+import { useTimedFlash } from '../../hooks/useTimedFlash';
+import type { ApiErrorResponse } from '../../types/Api';
 
 interface ResetPasswordFormData {
   password: string;
   password_confirmation: string;
 }
 
-interface ApiErrorResponse {
-  message: string;
-  errors?: Record<string, string[]>;
-}
 
 type TokenStatus = 'checking' | 'valid' | 'invalid';
 
@@ -38,10 +37,9 @@ function ResetPassword() {
   });
   const [formErrors, setFormErrors] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
-  const [showError, setShowError] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
-  const [errorFadeOut, setErrorFadeOut] = useState(false);
-  const [successFadeOut, setSuccessFadeOut] = useState(false);
+  // avisos de erro/sucesso que somem sozinhos depois de 5s
+  const erro = useTimedFlash(5000);
+  const sucesso = useTimedFlash(5000);
 
   // valida o token assim que a página carrega
   useEffect(() => {
@@ -62,43 +60,6 @@ function ResetPassword() {
     checkToken();
   }, [token, email]);
 
-  // fade-out automático do modal de erro (5s)
-  useEffect(() => {
-    if (!showError) return;
-
-    const fadeTimer = setTimeout(() => {
-      setErrorFadeOut(true);
-    }, 5000 - 400); // 400ms = duração da transição
-
-    const removeTimer = setTimeout(() => {
-      setShowError(false);
-      setErrorFadeOut(false);
-    }, 5000);
-
-    return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(removeTimer);
-    };
-  }, [showError]);
-
-  // fade-out automático do modal de sucesso (5s)
-  useEffect(() => {
-    if (!showSuccess) return;
-
-    const fadeTimer = setTimeout(() => {
-      setSuccessFadeOut(true);
-    }, 5000 - 400);
-
-    const removeTimer = setTimeout(() => {
-      setShowSuccess(false);
-      setSuccessFadeOut(false);
-    }, 5000);
-
-    return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(removeTimer);
-    };
-  }, [showSuccess]);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
@@ -117,12 +78,12 @@ function ResetPassword() {
         password: formData.password,
         password_confirmation: formData.password_confirmation,
       });
-      setShowSuccess(true);
+      sucesso.show();
       setTimeout(() => navigate('/'), 2500);
     } catch (err) {
       const apiError = err as ApiErrorResponse;
       setFormErrors(apiError.errors || {});
-      setShowError(true);
+      erro.show();
     } finally {
       setSubmitting(false);
     }
@@ -157,7 +118,7 @@ function ResetPassword() {
               <>
                
 
-                {!showSuccess && (
+                {!sucesso.visible && (
                   <form onSubmit={handleSubmit}>
                     <TitlePageForm titleForm="REDEFINIR " typeParam={"SENHA"} subtitleForm="Digite sua nova senha" />
 
@@ -196,19 +157,19 @@ function ResetPassword() {
         </div>
 
 
-      {showError && (
+      {erro.visible && (
           <ModalWarning
             icon={<MdBlock style={{ fontSize: "5rem", color: "#db8300" }} />}
-            fadeOut={errorFadeOut}
+            fadeOut={erro.fadeOut}
             titleModal={"Erro ao redefinir senha!"}
             subTitle={formErrors.password?.[0] || formErrors.email?.[0] || "Link inválido ou expirado"}
           />
         )}
 
-        {showSuccess && (
+        {sucesso.visible && (
           <ModalWarning
             icon={<FaCheckCircle style={{ fontSize: "5rem", color: "#2e7d32" }} />}
-            fadeOut={successFadeOut}
+            fadeOut={sucesso.fadeOut}
             titleModal={"Senha redefinida!"}
             subTitle={"Redirecionando para a página inicial..."}
           />

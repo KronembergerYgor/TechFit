@@ -1,33 +1,32 @@
-import { useState, useEffect } from 'react';
+// Tela "Recuperação de senha": envia o e-mail com o link de redefinição.
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import '../styles/LoginPage.css';
+import '../../styles/LoginPage.css';
 import { IoArrowBackCircle } from "react-icons/io5";
 import { MdBlock } from "react-icons/md";
 import { FaCheckCircle } from "react-icons/fa";
 
-import TitlePageForm from '../components/TitlePageForm';
-import InputForm from '../components/InputForm';
-import LogoCompleta from '../assets/LogoCompleta.png';
-import DivisorForm from '../components/DivisorForm';
-import ModalWarning from '../components/ModalWarning';
+import TitlePageForm from '../../components/TitlePageForm';
+import InputForm from '../../components/InputForm';
+import LogoCompleta from '../../assets/LogoCompleta.png';
+import DivisorForm from '../../components/DivisorForm';
+import ModalWarning from '../../components/ModalWarning';
 
-import Modal from '../components/Modal';
-import TitleModalRegister from '../components/TitleModalRegister';
-import BodyModalRegisters from '../components/BodyModalRegisters';
+import Modal from '../../components/Modal';
+import TitleModalRegister from '../../components/TitleModalRegister';
+import BodyModalRegisters from '../../components/BodyModalRegisters';
 
-import Button from '../components/Button';
+import Button from '../../components/Button';
 
-import { apiPost } from '../services/api';
+import { apiPost } from '../../services/api';
+import { useTimedFlash } from '../../hooks/useTimedFlash';
+import type { ApiErrorResponse } from '../../types/Api';
 
 interface ForgotPasswordFormData {
   email: string;
 }
 
-interface ApiErrorResponse {
-  message: string;
-  errors?: Record<string, string[]>;
-}
 
 function ForgotPassword() {
   const navigate = useNavigate();
@@ -35,48 +34,10 @@ function ForgotPassword() {
   const [formData, setFormData] = useState<ForgotPasswordFormData>({ email: '' });
   const [formErrors, setFormErrors] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
-  const [showError, setShowError] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
-  const [errorFadeOut, setErrorFadeOut] = useState(false);
-  const [successFadeOut, setSuccessFadeOut] = useState(false);
+  // avisos de erro/sucesso que somem sozinhos depois de 5s
+  const erro = useTimedFlash(5000);
+  const sucesso = useTimedFlash(5000);
 
-  // fade-out automático do modal de erro (5s)
-  useEffect(() => {
-    if (!showError) return;
-
-    const fadeTimer = setTimeout(() => {
-      setErrorFadeOut(true);
-    }, 5000 - 400); // 400ms = duração da transição
-
-    const removeTimer = setTimeout(() => {
-      setShowError(false);
-      setErrorFadeOut(false);
-    }, 5000);
-
-    return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(removeTimer);
-    };
-  }, [showError]);
-
-  // fade-out automático do modal de sucesso (5s)
-  useEffect(() => {
-    if (!showSuccess) return;
-
-    const fadeTimer = setTimeout(() => {
-      setSuccessFadeOut(true);
-    }, 5000 - 400);
-
-    const removeTimer = setTimeout(() => {
-      setShowSuccess(false);
-      setSuccessFadeOut(false);
-    }, 5000);
-
-    return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(removeTimer);
-    };
-  }, [showSuccess]);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
@@ -90,14 +51,12 @@ function ForgotPassword() {
 
     try {
       await apiPost('/ForgotPassword', formData);
-      setShowSuccess(true);
+      sucesso.show();
       setTimeout(() => navigate('/'), 2500);
     } catch (err) {
       const apiError = err as ApiErrorResponse;
-      console.log(apiError)
-
       setFormErrors(apiError.errors || {});
-      setShowError(true);
+      erro.show();
     } finally {
       setSubmitting(false);
     }
@@ -117,25 +76,25 @@ function ForgotPassword() {
 
           <div className="mt-3">
 
-            {showError && (
+            {erro.visible && (
               <ModalWarning
                 icon={<MdBlock style={{ fontSize: "5rem", color: "#db8300" }} />}
-                fadeOut={errorFadeOut}
+                fadeOut={erro.fadeOut}
                 titleModal={"Erro ao enviar e-mail!"}
                 subTitle={formErrors.email?.[0] || "Verifique o e-mail digitado e tente novamente"}
               />
             )}
 
-            {showSuccess && (
+            {sucesso.visible && (
               <ModalWarning
                 icon={<FaCheckCircle style={{ fontSize: "5rem", color: "#2e7d32" }} />}
-                fadeOut={successFadeOut}
+                fadeOut={sucesso.fadeOut}
                 titleModal={"E-mail enviado!"}
                 subTitle={"Se o e-mail existir em nossa base, você receberá um link de recuperação em instantes."}
               />
             )}
 
-            {!showSuccess && (
+            {!sucesso.visible && (
               <form onSubmit={handleSubmit}>
                 <TitlePageForm titleForm="RECUPERAÇÃO DE " typeParam={"SENHA"} subtitleForm="Digite seu e-mail para receber as instruções de recuperação" />
 

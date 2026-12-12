@@ -1,0 +1,30 @@
+import { useState } from "react";
+import { Outlet } from "react-router-dom";
+import Sidebar from "../header/Sidebar";
+import Topbar from "../header/Topbar";
+import { useAuthUser } from "../../hooks/useAuthUser";
+import { getProfile } from "../../utils/profile";
+import "../../styles/HeaderHomePage.css";
+import "../../styles/BodyPageInit.css";
+import "../../styles/InternalPages.css";
+
+/**
+ * Layout de todas as páginas internas (logadas): Sidebar + Topbar + conteúdo.
+ * Para adicionar uma página interna nova, basta colocar a rota dentro deste layout no App.tsx.
+ * O usuário logado vem do PrivateRoute (GET /me) e é repassado às páginas via useAuthUser().
+ */
+export default function InternalLayout() {
+  const user = useAuthUser();
+  const [menuAberto, setMenuAberto] = useState(false);
+
+  return (
+    <div className="dashboard-layout">
+      <Topbar user={user} onMenuClick={() => setMenuAberto(true)} />
+      <Sidebar profile={getProfile(user)} open={menuAberto} onClose={() => setMenuAberto(false)} />
+
+      <main className="dashboard-layout__content">
+        <Outlet context={user} />
+      </main>
+    </div>
+  );
+}

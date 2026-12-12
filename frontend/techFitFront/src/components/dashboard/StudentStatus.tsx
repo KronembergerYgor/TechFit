@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { FaCheck, FaExclamation } from "react-icons/fa";
-import type { StatusAlunos } from "../data/dashboardMock";
-import "../styles/Dashboard.css";
+import type { StatusAlunos } from "../../data/dashboardMock";
+import "../../styles/Dashboard.css";
 
 interface StatusBoxProps {
   variante: "ok" | "late" ;

@@ -1,14 +1,14 @@
-import React from 'react';
-import FirstSession from '../components/body/FirstSession';
-import SecondSession from '../components/body/SecondSession';
-import ThirdSession from '../components/body/ThirdSession';
-import FourthSession from '../components/body/FourthSession';
-import Footer from '../components/body/Footer';
-import TitleModalRegister from '../components/TitleModalRegister';
-import BodyModalRegisters from '../components/BodyModalRegisters';
-import Modal from '../components/Modal';
-import { ScrollToTop } from '../components/ScrollToTop';
-import Header from '../components/header/Header';
+// Landing page (Home): hero, apresentação do ecossistema, sobre nós e contato.
+import FirstSession from '../../components/body/FirstSession';
+import SecondSession from '../../components/body/SecondSession';
+import ThirdSession from '../../components/body/ThirdSession';
+import FourthSession from '../../components/body/FourthSession';
+import Footer from '../../components/body/Footer';
+import TitleModalRegister from '../../components/TitleModalRegister';
+import BodyModalRegisters from '../../components/BodyModalRegisters';
+import Modal from '../../components/Modal';
+import { ScrollToTop } from '../../components/ScrollToTop';
+import Header from '../../components/header/Header';
 
 function Home() {
 

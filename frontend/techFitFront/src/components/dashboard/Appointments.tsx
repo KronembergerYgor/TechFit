@@ -1,6 +1,6 @@
 import { FaRegCalendarAlt, FaRegClock, FaEllipsisV } from "react-icons/fa";
-import type { Compromisso } from "../data/dashboardMock";
-import "../styles/Dashboard.css";
+import type { Compromisso } from "../../data/dashboardMock";
+import "../../styles/Dashboard.css";
 
 interface AppointmentsProps {
   itens: Compromisso[];

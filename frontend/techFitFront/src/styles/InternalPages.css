@@ -1,0 +1,433 @@
+/* Estilos compartilhados das páginas internas (título, tabela, badges, botões, paginação) — mobile-first. Cor principal: #f5821f
+   Obs.: o App.css define um estilo global para "button" (laranja + translateY no hover),
+   por isso os botões daqui sobrescrevem background/transform explicitamente. */
+
+/* ---------- Cabeçalho ---------- */
+.st-title {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.st-new {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: #f5821f;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(245, 130, 31, 0.3);
+}
+
+.st-new:hover {
+  background: #e06f0c;
+  transform: none;
+}
+
+/* ---------- Tabela (desktop) ---------- */
+.st-table th {
+  padding: 18px 20px;
+  font-weight: 600;
+  color: #1f1f1f;
+  background: transparent;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+}
+
+.st-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f1f1f1;
+  color: #333;
+}
+
+.st-table tbody tr:hover td {
+  background: #fffaf5;
+}
+
+/* ---------- IconCircle / CardStatus (components/ui) ---------- */
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  background-color: #fdf1e6;
+  color: #f5821f;
+  font-size: 22px;
+}
+
+.stat-icon--success {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.stat-icon--danger {
+  background-color: #fdecec;
+  color: #d32f2f;
+}
+
+/* ---------- Avatar com iniciais ---------- */
+.st-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fdeee1;
+  color: #f5821f;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.st-avatar--lg {
+  width: 54px;
+  height: 54px;
+  font-size: 17px;
+}
+
+/* ---------- Status ---------- */
+.st-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.st-badge--success,
+.st-badge--danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.st-badge--success {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.st-badge--danger {
+  background: #fdecec;
+  color: #d32f2f;
+}
+
+/* ---------- Ações ---------- */
+.st-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1; /* no mobile os botões dividem a largura */
+  padding: 9px 16px;
+  border-radius: 6px;
+  background: #f5821f;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.st-btn:hover {
+  background: #e06f0c;
+  transform: none;
+}
+
+.st-more {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #6b6b6b;
+}
+
+.st-more:hover {
+  background: #f3f3f3;
+  color: #f5821f;
+  transform: none;
+}
+
+/* ---------- Lista em cards (mobile/tablet) ---------- */
+.st-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.st-item {
+  padding: 16px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+/* ---------- Rodapé / paginação ---------- */
+.st-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+.st-pages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st-page {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background: #fff;
+  color: #444;
+  font-size: 14px;
+}
+
+.st-page:hover:not(:disabled) {
+  border-color: #f5821f;
+  background: #fff;
+  color: #f5821f;
+  transform: none;
+}
+
+.st-page:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.st-page--active,
+.st-page--active:hover:not(:disabled) {
+  border-color: #f5821f;
+  background: #f5821f;
+  color: #fff;
+}
+
+.st-page--ellipsis {
+  border: none;
+  background: transparent;
+  min-width: 20px;
+}
+
+/* ---------- FilterPills e SearchInput (components/ui) ---------- */
+.ui-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto; /* em telas muito estreitas os filtros rolam de lado */
+}
+
+.ui-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ui-pill:hover {
+  border-color: #f5821f;
+  background: #fff;
+  transform: none;
+}
+
+.ui-pill--active,
+.ui-pill--active:hover {
+  border-color: #f5821f;
+  background: #f5821f;
+  color: #fff;
+}
+
+.ui-search {
+  position: relative;
+  display: block;
+  margin: 0;
+}
+
+.ui-search__icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #9e9e9e;
+  pointer-events: none;
+}
+
+.ui-search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 36px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.ui-search input:focus {
+  border-color: #f5821f;
+  box-shadow: 0 0 0 3px rgba(245, 130, 31, 0.15);
+}
+
+/* ---------- SectionHeader (components/ui) ---------- */
+.ui-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.ui-section-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+/* ---------- DayStrip (components/ui) — faixa de dias das agendas no mobile ---------- */
+.ag-daystrip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.ag-daystrip__day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0 12px;
+  border-radius: 10px;
+  background: transparent;
+  color: #6b6b6b;
+  font-size: 12px;
+}
+
+.ag-daystrip__day strong {
+  font-size: 16px;
+  color: #1f1f1f;
+}
+
+.ag-daystrip__day:hover {
+  background: #fafafa;
+  transform: none;
+}
+
+.ag-daystrip__day--today strong {
+  color: #f5821f;
+}
+
+.ag-daystrip__day--active,
+.ag-daystrip__day--active:hover {
+  background: #f5821f;
+  color: #fff;
+}
+
+.ag-daystrip__day--active strong {
+  color: #fff;
+}
+
+.ag-daystrip__dot {
+  position: absolute;
+  bottom: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f5821f;
+}
+
+.ag-daystrip__day--active .ag-daystrip__dot {
+  background: #fff;
+}
+
+/* ---------- WhatsAppButton (components/ui) ---------- */
+.ui-whats {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: #25d366;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ui-whats:hover {
+  background: #1ebe5a;
+  color: #fff;
+}
+
+.ui-whats--sm {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* ---------- Breakpoints ---------- */
+@media (min-width: 768px) {
+  .ui-section-head {
+    padding: 18px 20px;
+  }
+  .stat-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 576px) {
+  .st-title {
+    font-size: 28px;
+  }
+  .st-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 18px 20px;
+  }
+  .st-btn {
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 992px) {
+  .st-title {
+    font-size: 32px;
+  }
+}

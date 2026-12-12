@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
-import { NavLink, useNavigate } from "react-router-dom";
+import React, { useEffect } from 'react';
+import { NavLink } from "react-router-dom";
 import { FaSignOutAlt } from "react-icons/fa";
-import { apiPost, clearToken } from "../../services/api";
+import { useLogout } from "../../hooks/useLogout";
 import { GiWeightLiftingUp } from "react-icons/gi";
+import type { Profile } from "../../utils/profile";
 import LogoCompleta from "../../assets/LogoCompleta.png";
 import '../../styles/App.css';
 import '../../styles/HeaderHomePage.css';
@@ -12,8 +13,9 @@ import {
   FaRegUser,
   FaRegCalendarAlt,
   FaDollarSign,
-  FaChartBar,
   FaCog,
+  FaSearch,
+  FaClipboardList,
 } from "react-icons/fa";
 
 
@@ -23,35 +25,39 @@ interface MenuItem {
   icon: React.ReactNode;
 }
 
-const menuItems: MenuItem[] = [
-  { label: "Dashboard", path: "/DashboardInit", icon: <FaThLarge /> },
-  { label: "Meus Alunos", path: "/alunos", icon: <FaRegUser /> },
-  { label: "Agenda", path: "/agenda", icon: <FaRegCalendarAlt /> },
-  { label: "Controle de Pagamentos", path: "/pagamentos", icon: <FaDollarSign /> },
-  { label: "Configurações", path: "/configuracoes", icon: <FaCog /> },
-];
+/** Menus de cada perfil (conforme a documentação do sistema) */
+const menuPorPerfil: Record<Profile, MenuItem[]> = {
+  personal: [
+    { label: "Dashboard", path: "/DashboardInit", icon: <FaThLarge /> },
+    { label: "Meus Alunos", path: "/alunos", icon: <FaRegUser /> },
+    { label: "Controle de Pagamento", path: "/pagamentos", icon: <FaDollarSign /> },
+    { label: "Agenda", path: "/agenda", icon: <FaRegCalendarAlt /> },
+    { label: "Configurações", path: "/configuracoes", icon: <FaCog /> },
+  ],
+  aluno: [
+    { label: "Dashboard", path: "/aluno/dashboard", icon: <FaThLarge /> },
+    { label: "Meus Treinos", path: "/aluno/treinos", icon: <GiWeightLiftingUp /> },
+    { label: "Profissionais", path: "/aluno/profissionais", icon: <FaSearch /> },
+    { label: "Minha Ficha", path: "/aluno/ficha", icon: <FaClipboardList /> },
+    { label: "Agenda", path: "/aluno/agenda", icon: <FaRegCalendarAlt /> },
+  ],
+};
 
+/**
+ * Menu lateral das páginas internas. Os itens dependem do perfil (personal ou aluno).
+ * Desktop: fixo à esquerda. Mobile/tablet: desliza por cima do conteúdo (abre pelo botão da Topbar).
+ */
 interface SidebarProps {
+  /** Perfil do usuário logado: define quais menus aparecem */
+  profile: Profile | null;
   /** Só vale no mobile/tablet: controla se o menu está aberto. No desktop ele é sempre fixo. */
   open?: boolean;
   onClose?: () => void;
 }
 
-function HeaderForms({ open = false, onClose }: SidebarProps) {
-  const navigate = useNavigate();
-  const [loggingOut, setLoggingOut] = useState(false);
-
-  async function handleLogout() {
-    setLoggingOut(true);
-    try {
-      await apiPost('/logout', {});
-    } catch {
-      // se o token já expirou, segue o logout local mesmo assim
-    } finally {
-      clearToken();
-      navigate('/login', { replace: true });
-    }
-  }
+function Sidebar({ profile, open = false, onClose }: SidebarProps) {
+  const menuItems = profile ? menuPorPerfil[profile] : [];
+  const { logout: handleLogout, loggingOut } = useLogout();
 
   // fecha o menu com a tecla Esc
   useEffect(() => {
@@ -111,4 +117,4 @@ function HeaderForms({ open = false, onClose }: SidebarProps) {
   );
 }
 
-export default HeaderForms;
+export default Sidebar;

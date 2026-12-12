@@ -1,38 +1,16 @@
-import { useState } from "react";
-import Sidebar from "../components/header/Sidebar";
-import CardStatus from "../components/CardStatus";
-import RevenueChart from "../components/RevenueChart";
-import Appointments from "../components/Appointments";
-import StudentStatus from "../components/StudentStatus";
-import "../styles/HeaderHomePage.css";
-import "../styles/BodyPageInit.css";
-import "../styles/Dashboard.css";
+// Personal — Dashboard: indicadores, gráfico de mensalidades, próximos compromissos e status dos alunos.
+import CardStatus from "../../components/ui/CardStatus";
+import RevenueChart from "../../components/dashboard/RevenueChart";
+import Appointments from "../../components/dashboard/Appointments";
+import StudentStatus from "../../components/dashboard/StudentStatus";
+import "../../styles/Dashboard.css";
 
-import { FaBars, FaUserFriends, FaDollarSign, FaCalendarAlt } from "react-icons/fa";
-import logo from "../assets/LogoCompleta.png";
-import { mensalidades, compromissos, statusAlunos } from "../data/dashboardMock";
+import { FaUserFriends, FaDollarSign, FaCalendarAlt } from "react-icons/fa";
+import { mensalidades, compromissos, statusAlunos } from "../../data/dashboardMock";
 
-export default function DashboardLayout() {
-  const [menuAberto, setMenuAberto] = useState(false);
-
+export default function DashboardInit() {
   return (
-    <div className="dashboard-layout">
-      {/* Barra superior com botão do menu (só no mobile/tablet) */}
-      <header className="mobile-topbar">
-        <button
-          type="button"
-          className="mobile-topbar__btn"
-          aria-label="Abrir menu"
-          onClick={() => setMenuAberto(true)}
-        >
-          <FaBars />
-        </button>
-        <img className="mobile-topbar__logo" src={logo} alt="TechFit" />
-      </header>
-
-      <Sidebar open={menuAberto} onClose={() => setMenuAberto(false)} />
-
-      <main className="dashboard-layout__content">
+    <>
         {/* Indicadores */}
         <div className="row g-3 mb-3">
           <div className="col-12 col-md-6 col-xxl-4">
@@ -73,7 +51,6 @@ export default function DashboardLayout() {
 
         {/* Status dos alunos */}
         <StudentStatus status={statusAlunos} />
-      </main>
-    </div>
+    </>
   );
 }

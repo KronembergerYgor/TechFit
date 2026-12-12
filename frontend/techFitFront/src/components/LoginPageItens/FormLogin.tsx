@@ -1,11 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Button from '../Button';
 import InputForm from '../InputForm';
 import ModalWarning from '../ModalWarning';
 import { MdBlock } from "react-icons/md";
 
-import { apiPost } from '../../services/api';
+import { apiPost, setToken } from '../../services/api';
+import { useTimedFlash } from '../../hooks/useTimedFlash';
+import { homePath, profileFromRoleName } from '../../utils/profile';
+import type { ApiErrorResponse } from '../../types/Api';
 
 interface LoginFormData {
   email: string;
@@ -22,11 +25,8 @@ interface LoginResponse {
   token: string;
 }
 
-interface ApiErrorResponse {
-  message: string;
-  errors?: Record<string, string[]>;
-}
 
+/** Formulário de login (e-mail + senha). Em caso de sucesso salva o token e redireciona conforme o perfil. */
 function FormLogin() {
   const navigate = useNavigate();
 
@@ -36,8 +36,8 @@ function FormLogin() {
   });
   const [formErrors, setFormErrors] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
-  const [showLoginError, setShowLoginError] = useState(false);
-  const [fadeOut, setFadeOut] = useState(false);
+  // aviso de "erro ao realizar login" que some sozinho depois de 3s
+  const erroLogin = useTimedFlash(3000);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
@@ -51,51 +51,28 @@ function FormLogin() {
 
     try {
       const response = await apiPost<LoginResponse>('/login', formData);
-      localStorage.setItem('techfit_token', response.token);
-      navigate('/DashboardInit');
+      setToken(response.token);
+      // cada perfil tem sua página inicial (personal -> dashboard do personal, aluno -> área do aluno)
+      navigate(homePath(profileFromRoleName(response.user.role?.name)));
     } catch (err) {
       const apiError = err as ApiErrorResponse;
       setFormErrors(apiError.errors || {});
       if (apiError.errors?.email) {
-        setShowLoginError(true);
+        erroLogin.show();
       }
     } finally {
       setSubmitting(false);
     }
   }
 
-  // controla o fade-out do modal de erro de login
-  useEffect(() => {
-    if (!showLoginError) return;
-
-    const fadeTimer = setTimeout(() => {
-      setFadeOut(true);
-    }, 3000 - 400); // 400ms = duração da transição
-
-    const removeTimer = setTimeout(() => {
-      setShowLoginError(false);
-      setFadeOut(false);
-    }, 3000);
-
-    return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(removeTimer);
-    };
-  }, [showLoginError]);
-
-  
-
-
-
-
   return (
     <form onSubmit={handleSubmit}>
       <div className="inputsDiv">
 
-        {showLoginError && (
+        {erroLogin.visible && (
           <ModalWarning
             icon={<MdBlock style={{ fontSize: "5rem", color: "#db8300" }} />}
-            fadeOut={fadeOut}
+            fadeOut={erroLogin.fadeOut}
             titleModal={"Erro ao Realizar login!"}
             subTitle={formErrors.email?.[0] || "Verifique seu e-mail e senha e tente novamente"}
           />

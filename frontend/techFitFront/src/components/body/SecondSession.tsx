@@ -1,6 +1,7 @@
-import {useState} from 'react';
+// Landing — "Uma plataforma que conecta": abas Início / Alunos / Professores com os benefícios de cada um.
+import { useState } from 'react';
+import type { ReactNode } from 'react';
 import '../../styles/body/SecondSession.css';
-import TitleSmall from './TitleSmall';
 import imgInfos from '../../assets/imagemInfos.png';
 import { FaWallet, FaClipboardList } from "react-icons/fa";
 import { IoBarChart } from "react-icons/io5";
@@ -11,38 +12,36 @@ import { FaMoneyBillTrendUp } from "react-icons/fa6";
 
 import Card from '../Card';
 
-const min = 1;
-const max = 1000;
-
-function randomNumber() {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
+/** Card de benefício exibido nas abas ALUNOS / PROFESSORES */
+interface InfoCard {
+  icone: ReactNode;
+  titulo: string;
+  descricao: string;
 }
+
 
 function SecondSession() {
 
     const [abaAtiva, setAbaAtiva] = useState('inicio');
 
     const sizeIcons = 65;
-    let infosButtons = [{}];
+    let infosButtons: InfoCard[] = [];
 
 
    switch (abaAtiva) {
     case "alunos":
       infosButtons = [
         {
-          id: randomNumber(),
           icone: <FaWallet size={sizeIcons} />,
           titulo: "Gestão e evolução",
           descricao: "Acompanhe treinos, dietas e evolução de cargas através de gráficos interativos e indicadores de desempenho. Tenha uma visão clara do seu progresso e mantenha-se motivado a alcançar resultados cada vez melhores."
         },
         {
-          id: randomNumber(),
           icone: <IoBarChart size={sizeIcons} />,
           titulo: "Tudo em um só lugar",
           descricao: "Centralize toda a sua rotina fitness em uma única plataforma. Gerencie treinos, acompanhe sua evolução, organize agendamentos, consulte pagamentos e mantenha contato com seu profissional de forma simples, rápida e organizada."
         },
         {
-          id: randomNumber(),
           icone: <LuBrainCircuit size={sizeIcons} />,
           titulo: "Planejamento e inteligência",
           descricao: "Centralize seus objetivos, acompanhe indicadores de desempenho e organize sua rotina com mais eficiência. Com ferramentas inteligentes e informações sempre acessíveis, você toma decisões mais assertivas e mantém sua evolução em constante crescimento."
@@ -55,19 +54,16 @@ function SecondSession() {
     case "professores":
       infosButtons = [
         {
-          id: randomNumber(),
           icone: <BsCalendar2DateFill size={sizeIcons} />,
           titulo: "Agenda Inteligente",
           descricao: "Organize atendimentos, compromissos e horários de forma prática e eficiente. Gerencie sua agenda em tempo real, evite conflitos de horários e mantenha uma rotina mais produtiva para oferecer a melhor experiência aos seus alunos."
         },
         {
-          id: randomNumber(),
           icone: <FaMoneyBillTrendUp size={sizeIcons} />,
           titulo: "Gestão Financeira",
           descricao: "Tenha controle completo sobre seus recebimentos, pagamentos e fluxo financeiro. Acompanhe transações, visualize relatórios detalhados e tome decisões mais estratégicas para o crescimento do seu negócio."
         },
         {
-          id: randomNumber(),
           icone: <FaClipboardList size={sizeIcons} />,
           titulo: "Planos de treinos",
           descricao: "Crie, organize e compartilhe planos de treino adaptados às necessidades de cada aluno. Acompanhe a execução das atividades, atualize exercícios com facilidade e ofereça um acompanhamento mais profissional e eficiente."
@@ -76,7 +72,7 @@ function SecondSession() {
       
       break;
     default:
-      infosButtons = [{}];
+      infosButtons = [];
   }
 
    const styles = {
@@ -186,7 +182,7 @@ function SecondSession() {
               descriptrionStyle={descriptrionStyle} 
               cardClass="cardStyle" 
               customStyles={styles} 
-              key={info.id} 
+              key={info.titulo} 
               icon={info.icone} 
               textCard={info.descricao} 
               titleCard={info.titulo} 

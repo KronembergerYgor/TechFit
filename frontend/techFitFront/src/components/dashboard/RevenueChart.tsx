@@ -1,5 +1,5 @@
-import type { Mensalidade } from "../data/dashboardMock";
-import "../styles/Dashboard.css";
+import type { Mensalidade } from "../../data/dashboardMock";
+import "../../styles/Dashboard.css";
 
 interface RevenueChartProps {
   dados: Mensalidade[];

@@ -1,0 +1,298 @@
+/* Página "Configurações" — mobile-first. Estilos comuns em InternalPages.css
+   Obs.: o App.css define um estilo global para "button", por isso aqui sobrescrevemos background/transform. */
+
+.cfg-card {
+  padding: 18px 16px;
+}
+
+.cfg-card__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.cfg-card__icon {
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: #f5821f;
+}
+
+/* ---------- Botão com contorno laranja ---------- */
+.cfg-outline-btn {
+  padding: 8px 18px;
+  border: 1px solid #f5821f;
+  border-radius: 8px;
+  background: #fff;
+  color: #f5821f;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cfg-outline-btn:hover {
+  background: #fdf1e6;
+  transform: none;
+}
+
+/* ---------- Dados pessoais ---------- */
+.cfg-personal {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cfg-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.cfg-photo__img {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cfg-photo__initials {
+  display: grid;
+  place-items: center;
+  background: #fdeee1;
+  color: #f5821f;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.cfg-fields {
+  flex: 1;
+  min-width: 0;
+}
+
+.cfg-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.cfg-field:last-child {
+  border-bottom: none;
+}
+
+.cfg-field__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 20px;
+  color: #6b6b6b;
+  font-size: 15px;
+}
+
+.cfg-field__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.cfg-field__label {
+  font-size: 12px;
+  color: #6b6b6b;
+}
+
+/* campo "sem cara de input" até receber foco */
+.cfg-field__input {
+  width: 100%;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #1f1f1f;
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+}
+
+.cfg-field__input:hover {
+  border-color: #eee;
+}
+
+.cfg-field__input:focus {
+  border-color: #f5821f;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(245, 130, 31, 0.15);
+}
+
+/* ---------- Assinatura ---------- */
+.cfg-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cfg-sub__plan {
+  padding: 18px;
+  border: 1px solid #d8ead8;
+  border-radius: 12px;
+  background: #f3faf3;
+}
+
+.cfg-sub__check {
+  flex-shrink: 0;
+  font-size: 30px;
+  color: #2e9e44;
+}
+
+.cfg-sub__name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.cfg-sub__value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.cfg-sub__btn {
+  width: 100%;
+  padding: 10px 18px;
+  box-shadow: none;
+}
+
+/* ---------- Linhas com ícone + texto + ação (segurança) ---------- */
+.cfg-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.cfg-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.cfg-row__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  font-size: 20px;
+  color: #6b6b6b;
+}
+
+.cfg-row__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  cursor: default;
+}
+
+.cfg-row__title {
+  font-size: 15px;
+  color: #1f1f1f;
+}
+
+.cfg-row__desc {
+  font-size: 13px;
+  color: #6b6b6b;
+}
+
+.cfg-row__btn {
+  flex-shrink: 0;
+}
+
+/* ---------- Salvar ---------- */
+.cfg-actions {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.cfg-save {
+  padding: 13px 28px;
+  font-size: 16px;
+}
+
+.cfg-saved {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+/* ---------- Breakpoints ---------- */
+@media (min-width: 576px) {
+  .cfg-card {
+    padding: 22px 20px;
+  }
+  .cfg-personal {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .cfg-photo {
+    padding: 0 12px;
+  }
+  .cfg-fields {
+    padding-left: 20px;
+    border-left: 1px solid #f1f1f1;
+  }
+  .cfg-sub {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .cfg-sub__plan {
+    flex: 1;
+  }
+  .cfg-sub__price {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 20px;
+    border-left: 1px solid #f1f1f1;
+  }
+  .cfg-sub__btn {
+    width: auto;
+    align-self: flex-start;
+  }
+  .cfg-actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 992px) {
+  .cfg-photo__img {
+    width: 112px;
+    height: 112px;
+  }
+}
+
+/* No celular o botão (Alterar/Configurar) desce pra baixo do texto */
+@media (max-width: 575.98px) {
+  .cfg-row {
+    flex-wrap: wrap;
+  }
+  .cfg-row__btn {
+    margin-left: 38px;
+  }
+}

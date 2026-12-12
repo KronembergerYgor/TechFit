@@ -1,20 +1,18 @@
-import { type ReactNode } from 'react';
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom';
 
 interface MenuProps {
   name: string;
   url: string;
-  key?: number;
 }
 
-function Menu({ name, url, key }: MenuProps) {
-
+/** Item de menu dos cabeçalhos públicos (landing, login, cadastro) */
+function Menu({ name, url }: MenuProps) {
   return (
- <li key={key} className="listItem">
-    <Link className="menuLink" to={url}>
-      {name}
-    </Link>
-  </li>
+    <li className="listItem">
+      <Link className="menuLink" to={url}>
+        {name}
+      </Link>
+    </li>
   );
 }
 

@@ -1,0 +1,295 @@
+/* Barra superior das páginas internas — mobile-first. Cor principal: #f5821f
+   Fixa no topo. No mobile/tablet mostra o botão do menu e o logo; no desktop fica ao lado da sidebar.
+   Obs.: o App.css define um estilo global para "button", por isso aqui sobrescrevemos background/transform. */
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+.topbar__logo {
+  height: 34px;
+  width: auto;
+  min-width: 0;
+}
+
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+/* ---------- Botões de ícone (menu e sino) ---------- */
+.topbar__icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #444;
+  font-size: 20px;
+}
+
+.topbar__icon-btn:hover,
+.topbar__icon-btn[aria-expanded="true"] {
+  background: #fdf1e6;
+  color: #f5821f;
+  transform: none;
+}
+
+.topbar__menu {
+  color: #f5821f;
+  font-size: 22px;
+}
+
+.topbar__badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 2px solid #fff;
+  border-radius: 9px;
+  background: #f5821f;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  box-sizing: content-box;
+}
+
+/* ---------- Painel de notificações ---------- */
+.topbar__panel {
+  width: min(360px, calc(100vw - 24px));
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.topbar__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.topbar__link-btn {
+  padding: 0;
+  background: transparent;
+  color: #f5821f;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.topbar__link-btn:hover {
+  background: transparent;
+  text-decoration: underline;
+  transform: none;
+}
+
+.topbar__notif-list {
+  max-height: 360px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.topbar__notif {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f6f6f6;
+  border-radius: 0;
+  background: #fff;
+  color: #333;
+}
+
+.topbar__notif:hover {
+  background: #fafafa;
+  transform: none;
+}
+
+.topbar__notif--unread {
+  background: #fffaf5;
+}
+
+.topbar__notif-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.topbar__notif--unread .topbar__notif-dot {
+  background: #f5821f;
+}
+
+.topbar__notif-time {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #9e9e9e;
+}
+
+/* ---------- Perfil ---------- */
+.topbar__profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px;
+  border-radius: 999px;
+  background: transparent;
+  color: #1f1f1f;
+}
+
+.topbar__profile:hover,
+.topbar__profile[aria-expanded="true"] {
+  background: #f6f6f6;
+  transform: none;
+}
+
+.topbar__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fdeee1;
+  color: #f5821f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* no mobile só aparece o avatar; nome e perfil ficam dentro do menu */
+.topbar__profile-text,
+.topbar__chevron {
+  display: none;
+}
+
+.topbar__profile-text {
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 180px;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.topbar__name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.topbar__role {
+  font-size: 13px;
+  color: #6b6b6b;
+}
+
+.topbar__chevron {
+  font-size: 12px;
+  color: #6b6b6b;
+}
+
+.topbar__profile-menu {
+  min-width: 220px;
+  border-radius: 12px;
+}
+
+.topbar__profile-head {
+  max-width: 260px;
+  padding: 6px 16px 2px;
+}
+
+.topbar__profile-menu .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: transparent;
+  transform: none;
+}
+
+.topbar__profile-menu .dropdown-item:hover {
+  background: #fdf1e6;
+}
+
+/* ---------- Breakpoints ---------- */
+@media (min-width: 576px) {
+  .topbar {
+    padding: 0 16px;
+  }
+  .topbar__right {
+    gap: 12px;
+  }
+  .topbar__profile {
+    padding: 4px 12px 4px 4px;
+  }
+  .topbar__profile-text {
+    display: flex;
+  }
+  .topbar__chevron {
+    display: block;
+  }
+}
+
+/* Desktop: sidebar fixa, a barra começa depois dela e esconde menu/logo */
+@media (min-width: 992px) {
+  .topbar {
+    left: 260px;
+    height: 68px;
+    padding: 0 32px;
+  }
+  .topbar__menu,
+  .topbar__logo {
+    display: none;
+  }
+  .topbar__right {
+    gap: 16px;
+  }
+  .topbar__profile {
+    padding-left: 20px;
+    border-left: 1px solid #eee;
+    border-radius: 0;
+  }
+  .topbar__profile:hover,
+  .topbar__profile[aria-expanded="true"] {
+    background: transparent;
+  }
+  .topbar__avatar {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .topbar {
+    left: 280px; /* acompanha a largura da sidebar */
+  }
+}

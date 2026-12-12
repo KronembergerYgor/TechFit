@@ -1,13 +1,5 @@
 /* Sidebar TechFit — fixa na tela (desktop) e menu deslizante (mobile/tablet) */
 
-.stat-icon {
-  width: 56px;
-  height: 56px;
-  background-color: #fdf1e6;
-  color: #f5821f;
-  font-size: 22px;
-}
-
 /* ---------- Sidebar ---------- */
 .sidebar {
   position: fixed;
@@ -141,45 +133,6 @@
   font-size: 15px;
 }
 
-/* ---------- Barra superior (só aparece no mobile/tablet) ---------- */
-.mobile-topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1030;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 56px;
-  padding: 0 16px;
-  background: #ffffff;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
-}
-
-/* o CSS global de "button" (App.css) deixa tudo laranja, então sobrescrevemos aqui */
-.mobile-topbar__btn {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: #f5821f;
-  font-size: 22px;
-}
-
-.mobile-topbar__btn:hover {
-  background: #fdf1e6;
-  transform: none;
-}
-
-.mobile-topbar__logo {
-  height: 36px;
-  width: auto;
-}
-
 /* ---------- Layout ---------- */
 .dashboard-layout {
   min-height: 100vh;
@@ -187,7 +140,7 @@
 
 .dashboard-layout__content {
   min-height: 100vh;
-  padding: 72px 16px 24px; /* 56px da barra superior + respiro */
+  padding: 72px 16px 24px; /* 56px da Topbar + respiro */
   box-sizing: border-box;
 }
 
@@ -216,11 +169,6 @@
   .dashboard-layout__content {
     padding: 72px 24px 24px;
   }
-  .stat-icon {
-    width: 60px;
-    height: 60px;
-    font-size: 24px;
-  }
 }
 
 /* Desktop: sidebar sempre visível e fixa, conteúdo ao lado */
@@ -230,14 +178,13 @@
     padding: 32px 20px;
   }
 
-  .sidebar-backdrop,
-  .mobile-topbar {
+  .sidebar-backdrop {
     display: none;
   }
 
   .dashboard-layout__content {
     margin-left: 260px;
-    padding: 24px;
+    padding: 92px 24px 24px; /* 68px da Topbar + respiro */
   }
 }
 

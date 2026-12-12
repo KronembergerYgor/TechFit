@@ -1,10 +1,4 @@
-import React from 'react';
 // import '../../styles/body/SecondSession.css';
-import TitleSmall from './TitleSmall';
-import { BsCalendar2DateFill } from "react-icons/bs";
-import { FaMoneyBillTrendUp } from "react-icons/fa6";
-import { FaClipboardList } from "react-icons/fa";
-import Card from "../Card";
 import ImgSobreNos from '../../assets/ImgSobreNos.png';
 import '../../styles/body/ThirdSession.css';
 

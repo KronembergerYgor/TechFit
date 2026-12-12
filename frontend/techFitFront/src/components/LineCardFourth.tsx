@@ -1,5 +1,4 @@
 import { type ReactNode } from 'react';
-import {FaPhoneAlt } from "react-icons/fa";
 
 interface ButtonProps {
   text: string;

@@ -1,10 +1,4 @@
-import React from 'react';
-import TitleSmall from './TitleSmall';
-import { BsCalendar2DateFill } from "react-icons/bs";
-import { FaMoneyBillTrendUp } from "react-icons/fa6";
-import { FaClipboardList } from "react-icons/fa";
-import Card from "../Card";
-import ImgSobreNos from '../../assets/ImgSobreNos.png';
+// Landing — formulário e informações de contato (âncora #contatos).
 import '../../styles/body/FourthSession.css';
 import Button from '../Button';
 import { MdEmail, MdMessage } from "react-icons/md";

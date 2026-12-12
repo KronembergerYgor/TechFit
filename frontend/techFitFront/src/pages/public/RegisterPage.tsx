@@ -1,27 +1,23 @@
-import React, { useState, useEffect } from 'react';
+// Tela de cadastro: escolha do perfil (aluno/personal), dados pessoais e senha.
+import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom'
 
 import { FaRegCheckCircle } from "react-icons/fa";
-import '../styles/LoginPage.css'
-import HeaderForms from '../components/header/HeaderForms';
-import LogoCompleta from '../assets/LogoCompleta.png';
-import InputForm from '../components/InputForm';
-import Button from '../components/Button';
-import DivisorForm from '../components/DivisorForm';
-import ModalWarning from '../components/ModalWarning';
+import '../../styles/LoginPage.css'
+import HeaderForms from '../../components/header/HeaderForms';
+import LogoCompleta from '../../assets/LogoCompleta.png';
+import InputForm from '../../components/InputForm';
+import Button from '../../components/Button';
+import DivisorForm from '../../components/DivisorForm';
+import ModalWarning from '../../components/ModalWarning';
 
-import type { Role } from '../types/Role';
-import { apiGet, apiPost } from '../services/api';
+import { apiPost } from '../../services/api';
+import { useRoles } from '../../hooks/useRoles';
+import { useTimedFlash } from '../../hooks/useTimedFlash';
+import type { ApiErrorResponse } from '../../types/Api';
 
-import TitlePageForm from '../components/TitlePageForm';
-
-function maskCellPhone(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 11);
-  if (digits.length === 0) return '';
-  if (digits.length <= 2) return digits.replace(/(\d{0,2})/, '($1');
-  if (digits.length <= 7) return digits.replace(/(\d{2})(\d{0,5})/, '($1)$2');
-  return digits.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1)$2-$3');
-}
+import TitlePageForm from '../../components/TitlePageForm';
+import { maskCellPhone } from '../../utils/format';
 
 interface FormData {
   name: string;
@@ -31,18 +27,12 @@ interface FormData {
   password_confirmation: string;
 }
 
-interface ApiErrorResponse {
-  message: string;
-  errors?: Record<string, string[]>;
-}
 
 function RegisterPage() {
   const { typeParam } = useParams()
   const navigate = useNavigate();
 
-  const [roles, setRoles] = useState<Role[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { roles, loading, error } = useRoles();
 
   const [selectedRoleId, setSelectedRoleId] = useState<number | null>(null);
 
@@ -56,37 +46,8 @@ function RegisterPage() {
 
   const [formErrors, setFormErrors] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [fadeOut, setFadeOut] = useState(false);
-
-  useEffect(() => {
-    apiGet<Role[]>('/roles')
-      .then(setRoles)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
-
-  useEffect(() => {
-    if (!success) return;
-
-    // inicia o fade-out um pouco antes dos 30s acabarem
-    const fadeTimer = setTimeout(() => {
-      setFadeOut(true);
-    }, 5000 - 400); // 400ms = duração da transição
-
-    // remove o alerta do DOM e redireciona após o fade terminar
-    const removeTimer = setTimeout(() => {
-      setSuccess(false);
-      setFadeOut(false);
-      navigate(typeParam ? `/login/${typeParam}` : '/login');
-    }, 5000);
-
-    return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(removeTimer);
-    };
-  }, [success, navigate, typeParam]);
-
+  // aviso de sucesso por 5s; ao sumir, leva para o login (do mesmo perfil, se houver)
+  const sucesso = useTimedFlash(5000, () => navigate(typeParam ? `/login/${typeParam}` : '/login'));
 
   const roleAluno = typeParam
   ? roles.find(role => role.id === Number(typeParam))
@@ -117,7 +78,7 @@ function RegisterPage() {
       };
 
       await apiPost('/register', payload);
-      setSuccess(true);
+      sucesso.show();
     } catch (err) {
       const apiError = err as ApiErrorResponse;
       setFormErrors(apiError.errors || {});
@@ -137,8 +98,8 @@ function RegisterPage() {
     <>
 
 
-      {success && (
-        <ModalWarning icon={<FaRegCheckCircle style={{ fontSize: "5rem", color: "#db8300" }} />} fadeOut={fadeOut} titleModal={"Cadastro Realizado com sucesso"} subTitle={"Você será redirecionado para página de login em 5 segundos"} />
+      {sucesso.visible && (
+        <ModalWarning icon={<FaRegCheckCircle style={{ fontSize: "5rem", color: "#db8300" }} />} fadeOut={sucesso.fadeOut} titleModal={"Cadastro Realizado com sucesso"} subTitle={"Você será redirecionado para página de login em 5 segundos"} />
       )}
 
       <div data-aos="fade-up" data-aos-delay="200">
@@ -150,7 +111,6 @@ function RegisterPage() {
                 classNameTextHeader="header-container header-container-login mb-4 border-bottom"
                 imgLogo={LogoCompleta}
                 widthImg={200}
-                typePageMenu="Register"
               />
 
               <TitlePageForm titleForm="CADASTRO DE " typeParam={textRoleAluno} subtitleForm="Crie sua conta para começar" />

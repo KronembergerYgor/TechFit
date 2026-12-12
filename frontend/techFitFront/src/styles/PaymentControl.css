@@ -1,0 +1,38 @@
+/* Página "Controle de Pagamento" — mobile-first. Estilos comuns em InternalPages.css */
+
+.pay-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.pay-table thead th {
+  background: #fafafa;
+  font-weight: 500;
+  color: #444;
+}
+
+/* "Registrar Pagamento" e "Cobrar" com a mesma largura */
+.pay-btn {
+  min-width: 170px;
+}
+
+@media (min-width: 576px) {
+  .pay-btn {
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .pay-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+  }
+  .pay-toolbar .ui-search {
+    width: 260px;
+  }
+}

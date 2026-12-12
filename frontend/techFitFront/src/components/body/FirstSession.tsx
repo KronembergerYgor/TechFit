@@ -1,8 +1,6 @@
-import React from 'react';
-import { FaUser, FaDumbbell  } from "react-icons/fa6";
+// Landing — hero: chamada principal "O Ecossistema que conecta você...".
 import '../../styles/body/FirstSession.css';
 import TitleSmall from './TitleSmall';
-import Button from '../Button';
 
 function FirstSession() {
   return <>
